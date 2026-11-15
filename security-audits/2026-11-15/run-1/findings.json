@@ -1,0 +1,838 @@
+[
+  {
+    "verdict": "needs_validation",
+    "fingerprint": "baltigo/mailbox/global-payload-budget",
+    "title": "Mailbox limits permit a large aggregate payload",
+    "description": "A relay-authorized peer can store blobs for allowlisted recipients. The source limits each blob to 70 KiB, each recipient to 200 active messages, and the relay to 10,000 recipient buckets, but defines no aggregate byte quota. Those limits permit about 133.5 GiB of blob payload in the mailbox database, plus storage overhead. Whether this can exhaust a shared relay volume depends on the deployed RELAY_DB capacity and quota.",
+    "claimed_root_cause": "Mailbox admission enforces per-blob, per-recipient, and recipient-count limits but no aggregate storage quota for the relay database.",
+    "trace": [
+      {
+        "kind": "entrypoint",
+        "file": "mailbox/server.go",
+        "line": 122,
+        "scope": "Server.handle",
+        "description": "Accepts a request from a connected peer and passes the authenticated peer ID to the mailbox operation handler."
+      },
+      {
+        "kind": "propagation",
+        "file": "mailbox/server.go",
+        "line": 141,
+        "scope": "Server.serve",
+        "description": "Checks that the sender is allowed and, for put operations, that the recipient is also allowed before storing the blob."
+      },
+      {
+        "kind": "propagation",
+        "file": "mailbox/server.go",
+        "line": 182,
+        "scope": "Server.put",
+        "description": "Rejects empty blobs and blobs over MaxBlob, then enforces MaxRecipients and MaxPerRecipient."
+      },
+      {
+        "kind": "sink",
+        "file": "mailbox/server.go",
+        "line": 214,
+        "scope": "Server.put database write",
+        "description": "Persists the timestamp and blob without checking an aggregate database-byte quota."
+      }
+    ],
+    "evidence": [
+      {
+        "file": "mailbox/server.go",
+        "line": 29,
+        "description": "MaxBlob is 70 KiB; MaxPerRecipient is 200; MaxRecipients is 10,000; messages have a seven-day TTL."
+      },
+      {
+        "file": "mailbox/server.go",
+        "line": 190,
+        "description": "Admission limits recipient buckets, but has no aggregate byte-accounting check."
+      },
+      {
+        "file": "mailbox/server.go",
+        "line": 205,
+        "description": "Admission limits active messages per recipient, not total stored bytes across recipients."
+      },
+      {
+        "file": "mailbox/server.go",
+        "line": 214,
+        "description": "The accepted blob is persisted in the bbolt database."
+      },
+      {
+        "file": "mailbox/server.go",
+        "line": 262,
+        "description": "Expired messages are pruned hourly, so storage is bounded by the configured count, size, and retention limits rather than unbounded accumulation."
+      },
+      {
+        "file": "relay/relay.go",
+        "line": 86,
+        "description": "An empty relay allowlist is permitted only when RELAY_OPEN is enabled."
+      },
+      {
+        "file": "README.md",
+        "line": 109,
+        "description": "The documentation says the relay allowlist governs mailbox use and describes RELAY_OPEN as allowing anyone to use it."
+      },
+      {
+        "file": "README.md",
+        "line": 115,
+        "description": "RELAY_DB selects the mailbox database path, but the repository does not specify its deployed filesystem capacity or quota."
+      }
+    ],
+    "blockers": [
+      "The deployed RELAY_DB volume's available capacity and enforced quota are not visible in the repository, so the source alone cannot establish that the allowed mailbox payload will exhaust a shared resource."
+    ],
+    "validation_plan": {
+      "deployment": "Have the relay owner inspect the actual RELAY_DB filesystem or volume quota and available capacity, including any container or host-level limits, and compare that enforced bound with the source maximum of 10,000 × 200 × 70 KiB (about 133.5 GiB of payload). Confirm whether mailbox writers include untrusted peers under the deployed allowlist or open-relay configuration. Do not send audit traffic to the deployment."
+    }
+  },
+  {
+    "verdict": "needs_validation",
+    "fingerprint": "baltigo:dht:public-rendezvous-provider-censorship",
+    "title": "Rendezvous discovery may be vulnerable to DHT provider censorship",
+    "description": "Baltigo runs a custom-prefix Kademlia DHT and uses provider records for peer discovery. A controlled DHT participant might suppress honest results for a rendezvous key through Sybil placement, but the repository and review did not establish that effect with the pinned dependency. If it occurs, users may fail to discover honest peers.",
+    "claimed_root_cause": "The application relies on Kademlia provider-record discovery without an in-repository authorization or integrity layer that would independently prevent a participating DHT peer from suppressing honest providers.",
+    "trace": [
+      {
+        "kind": "entrypoint",
+        "file": "relay/relay.go",
+        "line": 52,
+        "scope": "relay.Start DHT server",
+        "description": "Starts a server-mode DHT with Baltigo’s custom protocol prefix; source shows no application allowlist at this DHT construction point."
+      },
+      {
+        "kind": "propagation",
+        "file": "peer/dht.go",
+        "line": 24,
+        "scope": "PeerInfo.InitDHT",
+        "description": "Creates a client DHT with the same custom prefix and the configured relay as bootstrap peer."
+      },
+      {
+        "kind": "propagation",
+        "file": "peer/dht.go",
+        "line": 54,
+        "scope": "PeerInfo.InitDHT routing discovery",
+        "description": "Wraps the DHT in RoutingDiscovery for provider-based rendezvous."
+      },
+      {
+        "kind": "sink",
+        "file": "main.go",
+        "line": 426,
+        "scope": "CLIManager.handleDHT",
+        "description": "Uses FindPeers results for the ChatProtocol rendezvous key; returned peer addresses are added to the peerstore."
+      }
+    ],
+    "evidence": [
+      {
+        "file": "relay/relay.go",
+        "line": 52,
+        "description": "The relay serves a DHT in server mode using the Baltigo protocol prefix."
+      },
+      {
+        "file": "peer/dht.go",
+        "line": 24,
+        "description": "Peer DHT clients use the same custom prefix and bootstrap from the relay."
+      },
+      {
+        "file": "peer/dht.go",
+        "line": 60,
+        "description": "AdvertiseHost delegates to RoutingDiscovery.Advertise."
+      },
+      {
+        "file": "main.go",
+        "line": 426,
+        "description": "The CLI retrieves peers through RoutingDiscovery.FindPeers."
+      },
+      {
+        "file": "main.go",
+        "line": 438,
+        "description": "Addresses from returned discovery records are added to the peerstore."
+      },
+      {
+        "file": "go.mod",
+        "line": 9,
+        "description": "The project pins github.com/libp2p/go-libp2p-kad-dht v0.42.2; advisory metadata differs on whether this version is affected."
+      }
+    ],
+    "blockers": [
+      "The cited GitHub advisory limits affected versions to <=0.20.0, while Go Vulnerability Database GO-2024-3218 lists all versions with no known fix. The pinned v0.42.2 version therefore cannot be classified from those advisory entries alone.",
+      "No bounded isolated check established whether a controlled peer can suppress honest providers for Baltigo’s rendezvous key using the pinned dependency. The available runner lacks the required OS-enforced execution and artifact-promotion controls.",
+      "The repository does not establish whether deployment ingress restricts participation in the /baltigo DHT to intended peers. Do not infer that relay reservation ACLs also authorize DHT participation."
+    ],
+    "validation_plan": {
+      "local": "When the required sandbox is available, run a small offline loopback fixture using the pinned dependency, the /baltigo prefix, one fixed dummy rendezvous key, and a bounded set of dummy peers/provider records. Check whether the controlled peer can cause the honest provider to be absent from FindPeers results; stop at that result and do not test against a deployed DHT.",
+      "deployment": "Have the relay operator inspect the deployed listener and ingress policy to determine which peers can speak the /baltigo DHT protocol, separately from who may reserve or use relay circuits. Do not probe the deployed service."
+    }
+  },
+  {
+    "verdict": "needs_validation",
+    "fingerprint": "baltigo:file-transfer:slow-reader-holds-slots",
+    "title": "Slow authorized file transfers may occupy all receive slots",
+    "description": "An allowlisted peer with a saved contact can start a file transfer that occupies one of the receiver’s two slots. Each read refreshes a 30-second idle deadline, with no source-visible total transfer deadline or minimum rate. Two such transfers may cause another valid contact’s offer to be refused as busy. The size cap limits bytes per transfer, but the cross-contact availability effect has not been observed in a bounded local fixture.",
+    "claimed_root_cause": "Incoming transfers hold a global receive slot until completion, while resetting the idle timeout on each read allows a sender to extend that occupancy by making occasional progress.",
+    "trace": [
+      {
+        "kind": "entrypoint",
+        "file": "peer/file.go",
+        "line": 173,
+        "scope": "fileHandler",
+        "description": "Registers the incoming FileProtocol stream handler."
+      },
+      {
+        "kind": "propagation",
+        "file": "peer/file.go",
+        "line": 197,
+        "scope": "receiveFile",
+        "description": "Reads an offer and proceeds only after signature, allowlist, saved-contact, and file-size checks."
+      },
+      {
+        "kind": "propagation",
+        "file": "peer/file.go",
+        "line": 220,
+        "scope": "fileSlots",
+        "description": "Reserves one of two shared receive slots for the accepted transfer."
+      },
+      {
+        "kind": "propagation",
+        "file": "peer/file.go",
+        "line": 254,
+        "scope": "receiveFile body copy",
+        "description": "Keeps the receive operation active while it copies the offered byte count."
+      },
+      {
+        "kind": "propagation",
+        "file": "peer/file.go",
+        "line": 145,
+        "scope": "idleReader.Read",
+        "description": "Refreshes the read deadline to 30 seconds on each read, without imposing a total transfer deadline."
+      },
+      {
+        "kind": "sink",
+        "file": "peer/file.go",
+        "line": 223,
+        "scope": "receiveFile busy refusal",
+        "description": "A further valid offer is refused while both slots remain occupied."
+      }
+    ],
+    "evidence": [
+      {
+        "file": "peer/file.go",
+        "line": 37,
+        "description": "The default maximum file size is 100 MiB, bounding bytes per accepted transfer."
+      },
+      {
+        "file": "peer/file.go",
+        "line": 40,
+        "description": "The receiver has two concurrent transfer slots."
+      },
+      {
+        "file": "peer/file.go",
+        "line": 42,
+        "description": "The idle timeout is 30 seconds."
+      },
+      {
+        "file": "peer/file.go",
+        "line": 144,
+        "description": "Each read refreshes the stream deadline."
+      },
+      {
+        "file": "peer/file.go",
+        "line": 204,
+        "description": "The offer is checked against the authenticated remote identity and local recipient."
+      },
+      {
+        "file": "peer/file.go",
+        "line": 207,
+        "description": "The sender must pass the receiver’s allowlist."
+      },
+      {
+        "file": "peer/file.go",
+        "line": 210,
+        "description": "The sender must also be present in the receiver’s saved contacts."
+      },
+      {
+        "file": "peer/file.go",
+        "line": 216,
+        "description": "Oversized offers are refused before a receive slot is reserved."
+      },
+      {
+        "file": "peer/file.go",
+        "line": 221,
+        "description": "The reserved slot is released when receiveFile returns."
+      },
+      {
+        "file": "peer/file.go",
+        "line": 254,
+        "description": "The slot remains held during the body copy."
+      },
+      {
+        "file": "peer/file.go",
+        "line": 223,
+        "description": "An offer arriving when both slots are occupied receives a busy refusal."
+      },
+      {
+        "file": "peer/file_test.go",
+        "line": 120,
+        "description": "Existing tests cover contact and size refusals, but not slow concurrent transfers or slot exhaustion."
+      }
+    ],
+    "blockers": [
+      "The source establishes slot reservation, deadline refresh, and the busy branch, but the runner lacks the required OS-enforced sandbox controls, so the two-stream retention and third-offer result were not observed with the pinned libp2p transport. Target tests were not run."
+    ],
+    "validation_plan": {
+      "local": "In an offline, resource-limited sandbox, use three dummy peers and a receiver configured to allow all three and save them as contacts. Have two peers send valid signed offers for tiny harmless files and trickle bytes at intervals below the 30-second idle timeout. While both transfers are incomplete, send a third valid offer and observe whether it receives the busy refusal. Stop at that result, then cancel the streams and remove scratch files; use no deployed peers or external network."
+    }
+  },
+  {
+    "verdict": "needs_validation",
+    "fingerprint": "baltigo:group-history:unbounded-persistent-growth",
+    "title": "Accepted messages can accumulate in the peer database",
+    "description": "Distinct valid chat or group messages are appended to the local bbolt database without a source-visible aggregate size or entry limit. History read limits do not prune stored entries. The separate seen-message bucket adds a record for each distinct message and prunes expired entries only when the store opens. This establishes a path to PEER_DB growth, but the actual availability impact depends on the database volume capacity and the product’s intended retention policy.",
+    "claimed_root_cause": "Message history persistence has no aggregate retention or storage bound; message deduplication state also grows between store openings before expired entries are pruned.",
+    "trace": [
+      {
+        "kind": "entrypoint",
+        "file": "peer/protocol_chat.go",
+        "line": 40,
+        "scope": "ChatHandler",
+        "description": "Reads a remote chat frame before signature and replay checks."
+      },
+      {
+        "kind": "propagation",
+        "file": "peer/protocol_chat.go",
+        "line": 46,
+        "scope": "ChatHandler message verification",
+        "description": "Accepts the message only if its signature, sender, recipient, and timestamp verify."
+      },
+      {
+        "kind": "propagation",
+        "file": "peer/peer.go",
+        "line": 112,
+        "scope": "PeerInfo.record",
+        "description": "Passes the accepted message to Store.AppendMessage."
+      },
+      {
+        "kind": "propagation",
+        "file": "store/store.go",
+        "line": 305,
+        "scope": "Store.appendEntry",
+        "description": "Allocates a new sequence key and seals each entry without a count or byte cap."
+      },
+      {
+        "kind": "sink",
+        "file": "store/store.go",
+        "line": 323,
+        "scope": "Store.appendEntry database write",
+        "description": "Persists the entry in bbolt without pruning older history."
+      }
+    ],
+    "evidence": [
+      {
+        "file": "peer/protocol_chat.go",
+        "line": 66,
+        "description": "Accepted direct messages are recorded after signature and replay checks."
+      },
+      {
+        "file": "peer/group.go",
+        "line": 274,
+        "description": "Group messages require an allowed sender; decryption also requires knowledge of the group secret."
+      },
+      {
+        "file": "peer/group.go",
+        "line": 293,
+        "description": "Each accepted group message is appended to persistent group history."
+      },
+      {
+        "file": "store/store.go",
+        "line": 300,
+        "description": "AppendGroupMessage uses the same appendEntry persistence path as direct history."
+      },
+      {
+        "file": "store/store.go",
+        "line": 310,
+        "description": "appendEntry creates or reuses the conversation bucket, allocates a sequence, seals the record, and writes it."
+      },
+      {
+        "file": "store/store.go",
+        "line": 342,
+        "description": "History retrieval reads a limited number of records but does not delete older records."
+      },
+      {
+        "file": "store/store.go",
+        "line": 122,
+        "description": "MarkSeen creates a persistent key for each previously unseen sender and sequence pair."
+      },
+      {
+        "file": "store/store.go",
+        "line": 116,
+        "description": "Expired seen-message entries are pruned when a Store is opened."
+      },
+      {
+        "file": "store/store.go",
+        "line": 138,
+        "description": "The seen-message pruning routine is separate from message appends and is not invoked by MarkSeen."
+      },
+      {
+        "file": "peer/protocol_chat.go",
+        "line": 24,
+        "description": "Direct chat frames are capped at 64 KiB, bounding each message but not aggregate history."
+      }
+    ],
+    "blockers": [
+      "The PEER_DB volume’s enforced capacity and the application’s intended history-retention policy are not specified in the repository, so the source trace alone cannot establish whether accepted messages can exhaust a resource outside the user’s intended storage allocation.",
+      "The required OS-enforced sandbox controls are unavailable, so a bounded fixture confirming persisted growth was not run."
+    ],
+    "validation_plan": {
+      "local": "In an offline scratch-only sandbox, create a temporary dummy Store, append a small fixed number of valid-size direct and group entries and distinct seen-message keys, then compare entry counts and database size. Stop after confirming the expected writes; do not generate load.",
+      "deployment": "Have the application owner inspect the PEER_DB filesystem or volume quota and current capacity, and confirm the intended retention/deletion policy for direct history, group history, and seen-message records. Do not send audit traffic to a deployed peer."
+    }
+  },
+  {
+    "verdict": "needs_validation",
+    "fingerprint": "baltigo:group:nonce-cache-sweep-amplification",
+    "title": "Fresh group messages trigger repeated nonce-cache scans",
+    "description": "A peer on the recipient’s allowlist that knows the group secret can send distinct, valid messages. Once the nonce cache contains more than 4,096 entries, each new message scans the cache and removes only entries older than 15 minutes before adding its nonce. The group consumer handles messages sequentially, so these scans delay processing for that group. Whether the resulting delay is security-relevant has not been measured.",
+    "claimed_root_cause": "The group replay cache performs a full-map expiration scan for every new nonce after its size exceeds 4,096, without a cardinality bound or incremental cleanup.",
+    "trace": [
+      {
+        "kind": "entrypoint",
+        "file": "peer/group.go",
+        "line": 257,
+        "scope": "PeerInfo.runGroup",
+        "description": "Reads group subscription messages in a sequential loop and passes each remote message to the handler."
+      },
+      {
+        "kind": "propagation",
+        "file": "peer/group.go",
+        "line": 273,
+        "scope": "PeerInfo.handleGroupMessage",
+        "description": "Accepts only allowlisted senders, then decrypts the message and checks its version, nonempty text, and timestamp."
+      },
+      {
+        "kind": "propagation",
+        "file": "peer/group.go",
+        "line": 288,
+        "scope": "group.firstSight",
+        "description": "Calls the nonce-cache check for each accepted message with a distinct nonce."
+      },
+      {
+        "kind": "sink",
+        "file": "peer/group.go",
+        "line": 110,
+        "scope": "group.firstSight cache sweep",
+        "description": "When the cache already exceeds 4,096 entries, scans every entry and removes only those older than the 15-minute window before adding the new nonce."
+      }
+    ],
+    "evidence": [
+      {
+        "file": "peer/group.go",
+        "line": 30,
+        "description": "The nonce-cache retention window is 15 minutes."
+      },
+      {
+        "file": "peer/group.go",
+        "line": 57,
+        "description": "Each joined group owns a nonce map protected by a mutex."
+      },
+      {
+        "file": "peer/group.go",
+        "line": 96,
+        "description": "A ciphertext must authenticate under the group AEAD before its nonce is returned for replay checking."
+      },
+      {
+        "file": "peer/group.go",
+        "line": 110,
+        "description": "The cache is scanned in full once its size exceeds 4,096; unexpired entries remain."
+      },
+      {
+        "file": "peer/group.go",
+        "line": 120,
+        "description": "Each new nonce is added to the cache without a cardinality cap."
+      },
+      {
+        "file": "peer/group.go",
+        "line": 130,
+        "description": "GossipSub is configured with a 64 KiB maximum message size."
+      },
+      {
+        "file": "peer/group.go",
+        "line": 150,
+        "description": "Joining a group derives the topic and encryption key from the group name and shared secret."
+      },
+      {
+        "file": "peer/group.go",
+        "line": 273,
+        "description": "The handler enforces the sender allowlist before decrypting and processing a group message."
+      },
+      {
+        "file": "peer/group.go",
+        "line": 285,
+        "description": "Messages outside the five-minute clock-skew window are rejected before the cache scan."
+      },
+      {
+        "file": "peer/group.go",
+        "line": 257,
+        "description": "The group consumer handles subscription messages sequentially, so a cache scan delays processing of subsequent messages for that group."
+      }
+    ],
+    "blockers": [
+      "The source establishes repeated full-map scans, but their effect on a recipient’s group-message processing is unmeasured. The available runner does not provide the required OS-enforced network denial, empty allowlisted environment, read-only target and toolchain, scratch-only writes, explicit resource and time limits, or safe artifact-promotion controls, so no target code or fixture was run."
+    ],
+    "validation_plan": {
+      "local": "In an approved offline sandbox with explicit low resource and time limits, use a dummy allowed peer and group secret to deliver a bounded sequence of distinct valid messages beyond the 4,096-entry threshold. Measure per-message handler latency and whether a subsequent benign group message is delayed or dropped; stop once the bounded effect is observed. Do not use deployed peers or external networking."
+    }
+  },
+  {
+    "verdict": "rejected",
+    "fingerprint": "baltigo:peer:live-chat-allowlist-bypass",
+    "title": "Live chat from nonlisted peers on outbound connections",
+    "description": "A nonlisted peer can send a verified live message after the user initiates an outbound connection to it. The repository defines PEER_ALLOWLIST as an inbound-connection and offline-message control, while outbound dialing is explicitly left to the user. The path therefore does not establish an allowlist bypass.",
+    "claimed_root_cause": "ChatHandler does not check PEER_ALLOWLIST for live messages, even though the connection may have been initiated outbound to a nonlisted peer.",
+    "trace": [
+      {
+        "kind": "entrypoint",
+        "file": "main.go",
+        "line": 401,
+        "scope": "CLIManager.handleConnect",
+        "description": "The user runs the connect command for a resolved peer."
+      },
+      {
+        "kind": "propagation",
+        "file": "peer/connect.go",
+        "line": 12,
+        "scope": "PeerInfo.Connect",
+        "description": "Attempts a direct connection to the selected peer, then may attempt a relayed connection."
+      },
+      {
+        "kind": "propagation",
+        "file": "access/access.go",
+        "line": 74,
+        "scope": "Gater.InterceptSecured",
+        "description": "Allows outbound connections without applying the inbound allowlist."
+      },
+      {
+        "kind": "sink",
+        "file": "peer/protocol_chat.go",
+        "line": 69,
+        "scope": "ChatHandler message callback",
+        "description": "Delivers a verified live message to the application's OnMessage callback."
+      }
+    ],
+    "evidence": [
+      {
+        "file": "access/access.go",
+        "line": 51,
+        "description": "The Gater is documented as rejecting inbound connections from peers outside the allowlist; its comment says outbound dials are left to the user."
+      },
+      {
+        "file": "access/access.go",
+        "line": 74,
+        "description": "InterceptSecured permits outbound connections and applies the allowlist only to inbound connections."
+      },
+      {
+        "file": "config/config.go",
+        "line": 35,
+        "description": "PeerAllowlist is documented as limiting inbound connections."
+      },
+      {
+        "file": "README.md",
+        "line": 108,
+        "description": "PEER_ALLOWLIST is described as controlling who may connect to the user and send offline messages."
+      },
+      {
+        "file": "main.go",
+        "line": 401,
+        "description": "The connect command explicitly initiates a connection to the user-selected peer."
+      },
+      {
+        "file": "peer/protocol_chat.go",
+        "line": 46,
+        "description": "ChatHandler verifies the message against the authenticated remote peer and local recipient before delivery."
+      }
+    ],
+    "reason": "The source and documentation do not establish that PEER_ALLOWLIST is intended to forbid live messages over a user-initiated outbound connection. Outbound dials are explicitly user-controlled, and live messages are bound to the authenticated peer and local recipient. The missing handler allowlist check therefore does not demonstrate a violated authorization boundary."
+  },
+  {
+    "verdict": "needs_validation",
+    "fingerprint": "baltigo:peer:replay-guard-retains-inactive-senders",
+    "title": "Replay guard retains entries for inactive peers",
+    "description": "Each verified chat message creates an entry keyed by the authenticated sender ID. Cleanup removes expired sequence numbers only within a sender’s inner map; it never removes the outer peer-ID entry. With an empty peer allowlist, inbound peers are allowed, so distinct senders may grow this map for the life of the process. The resulting memory impact and practical reachability have not been measured.",
+    "claimed_root_cause": "The replay guard expires per-message sequence entries but never deletes outer map entries for senders that have become inactive.",
+    "trace": [
+      {
+        "kind": "entrypoint",
+        "file": "peer/protocol_chat.go",
+        "line": 40,
+        "scope": "ChatHandler",
+        "description": "Reads a message from a connected remote peer."
+      },
+      {
+        "kind": "propagation",
+        "file": "peer/protocol_chat.go",
+        "line": 46,
+        "scope": "ChatHandler verification",
+        "description": "Verifies the message against the authenticated sender, local recipient, and timestamp before accepting it."
+      },
+      {
+        "kind": "propagation",
+        "file": "peer/protocol_chat.go",
+        "line": 51,
+        "scope": "ChatHandler replay check",
+        "description": "Passes the authenticated remote peer ID and sequence number to the replay guard."
+      },
+      {
+        "kind": "sink",
+        "file": "peer/message.go",
+        "line": 138,
+        "scope": "replayGuard.accept",
+        "description": "Creates and retains an outer map entry for each new peer ID; cleanup only deletes expired sequence numbers from an inner map."
+      }
+    ],
+    "evidence": [
+      {
+        "file": "peer/message.go",
+        "line": 125,
+        "description": "Replay state is keyed first by peer ID, then by sequence number."
+      },
+      {
+        "file": "peer/message.go",
+        "line": 132,
+        "description": "Every accepted message looks up or creates its sender's inner map."
+      },
+      {
+        "file": "peer/message.go",
+        "line": 140,
+        "description": "Expiration cleanup runs only when that sender's inner map exceeds 256 entries."
+      },
+      {
+        "file": "peer/message.go",
+        "line": 141,
+        "description": "Cleanup iterates and deletes expired entries from the inner map but does not remove the outer peer-ID key."
+      },
+      {
+        "file": "peer/message.go",
+        "line": 150,
+        "description": "A new sequence number is retained with the current time."
+      },
+      {
+        "file": "peer/protocol_chat.go",
+        "line": 46,
+        "description": "Messages must pass sender, recipient, signature, and timestamp verification before reaching the replay guard."
+      },
+      {
+        "file": "access/access.go",
+        "line": 44,
+        "description": "An empty peer allowlist allows every peer."
+      },
+      {
+        "file": "access/access.go",
+        "line": 73,
+        "description": "The connection gater applies the allowlist to inbound connections; outbound dials are left to the user."
+      }
+    ],
+    "blockers": [
+      "The source shows process-lifetime outer-map retention, but the required isolated run was not available to measure retained entries or memory impact. Practical reachability also depends on the deployed PEER_ALLOWLIST, inbound connectivity, and process resource limits."
+    ],
+    "validation_plan": {
+      "local": "In an approved offline sandbox, use a bounded unit harness with a small fixed set of dummy peer IDs. Accept one message per ID, advance time beyond replayRetention, then accept one new message and inspect whether the expired senders' outer map entries remain. Measure only the bounded allocation/count needed to assess impact, and stop there. Do not use deployed peers or external networking.",
+      "deployment": "Have the operator inspect whether PEER_ALLOWLIST is empty, whether the peer accepts inbound connections from unlisted identities, and what memory limits contain the process. Do not send audit traffic to the deployed peer."
+    }
+  },
+  {
+    "verdict": "rejected",
+    "fingerprint": "baltigo:relay:dht-allowlist-bypass",
+    "title": "Relay allowlist does not gate DHT participation",
+    "description": "The relay starts a `/baltigo` DHT server without applying `RELAY_ALLOWLIST`. The source describes that allowlist as restricting relay reservations and relayed connections, while the protocol prefix separates Baltigo’s DHT from public IPFS. The application also explicitly advertises peers under the shared `ChatProtocol` rendezvous key. The reviewed source does not establish that DHT participation or this discovery data is intended to be restricted to relay-allowlisted peers.",
+    "claimed_root_cause": "The DHT server has no application-level authorization check against `RELAY_ALLOWLIST`.",
+    "trace": [
+      {
+        "kind": "entrypoint",
+        "file": "relay/relay.go",
+        "line": 36,
+        "scope": "relay.Start public host",
+        "description": "Creates the relay host that listens on the configured relay addresses."
+      },
+      {
+        "kind": "sink",
+        "file": "relay/relay.go",
+        "line": 52,
+        "scope": "relay.Start DHT construction",
+        "description": "Starts the `/baltigo` DHT server without an application-level allowlist check."
+      }
+    ],
+    "evidence": [
+      {
+        "file": "config/config.go",
+        "line": 20,
+        "description": "The custom DHT prefix is documented as isolating Baltigo’s DHT from public IPFS; it does not claim to authenticate DHT participants."
+      },
+      {
+        "file": "config/config.go",
+        "line": 53,
+        "description": "RelayAllowlist is documented as limiting relay reservations and relayed connections."
+      },
+      {
+        "file": "README.md",
+        "line": 109,
+        "description": "The README scopes RELAY_ALLOWLIST to relay and mailbox use."
+      },
+      {
+        "file": "main.go",
+        "line": 419,
+        "description": "The CLI advertises a peer under the shared ChatProtocol rendezvous tag."
+      },
+      {
+        "file": "main.go",
+        "line": 426,
+        "description": "The CLI discovers peers through that rendezvous tag."
+      }
+    ],
+    "reason": "The candidate establishes absence of an application-level DHT allowlist but not an intended authorization boundary or a meaningful unauthorized result. The documented relay allowlist covers reservations, relayed connections, and mailbox use; the custom DHT prefix separates protocol namespaces rather than promising restricted membership. Peer discovery under the shared rendezvous tag is an explicit feature, and no private group data exposure or unauthorized relay action is established."
+  },
+  {
+    "verdict": "needs_validation",
+    "fingerprint": "baltigo:relay:dht-provider-store-growth",
+    "title": "DHT provider records may accumulate in relay memory",
+    "description": "The relay starts the pinned DHT dependency without configuring a custom datastore or aggregate provider-record quota. In that dependency, provider records for distinct keys are stored in the default in-memory datastore and expire after 48 hours, with hourly cleanup. A reachable DHT participant may therefore retain many records during that window. Whether this creates meaningful resource pressure depends on deployment reachability and memory limits.",
+    "claimed_root_cause": "The relay relies on the DHT dependency’s default provider store, which expires individual records but imposes no aggregate record or byte limit.",
+    "trace": [
+      {
+        "kind": "entrypoint",
+        "file": "relay/relay.go",
+        "line": 36,
+        "scope": "relay.Start libp2p host",
+        "description": "Creates the host listening on the configured relay addresses; the relay starts the DHT on this host."
+      },
+      {
+        "kind": "sink",
+        "file": "relay/relay.go",
+        "line": 52,
+        "scope": "relay.Start DHT construction",
+        "description": "Starts the server-mode DHT without custom datastore, provider-manager, or aggregate storage quota options."
+      }
+    ],
+    "evidence": [
+      {
+        "file": "relay/relay.go",
+        "line": 52,
+        "description": "The relay constructs the DHT without application-supplied datastore, provider quota, or provider-manager options."
+      },
+      {
+        "file": "go.mod",
+        "line": 9,
+        "description": "Pins go-libp2p-kad-dht v0.42.2; that version’s reviewed defaults use an in-memory provider datastore with 48-hour record validity and hourly cleanup."
+      }
+    ],
+    "blockers": [
+      "The repository does not establish whether unlisted peers can reach the relay’s /baltigo DHT listener in deployment or what memory limit applies to the relay process, so meaningful shared-resource impact is unverified.",
+      "No isolated DHT fixture was run because the available runner lacks the required OS-enforced network, environment, filesystem, resource-limit, and artifact-promotion controls."
+    ],
+    "validation_plan": {
+      "local": "In an approved offline sandbox, use a dummy DHT server and peer to submit at most 16 valid provider records for distinct keys. Observe whether the records are admitted and retained until expiry, then stop; do not test against a deployed DHT or generate load.",
+      "deployment": "Have the relay owner inspect the deployed listener and ingress rules for /baltigo DHT participation, separately from relay-circuit ACLs, and confirm the relay process’s enforced memory limit. Do not send audit traffic to the deployed service."
+    }
+  },
+  {
+    "verdict": "needs_validation",
+    "fingerprint": "baltigo:terminal:remote-message-control-codes",
+    "title": "Remote-controlled text reaches CLI output without terminal-safe encoding",
+    "description": "Verified remote message text is printed directly by the CLI; related paths also print remote protocol metadata, error strings, and received filenames. Fixed format strings prevent format-string injection, and the filename sanitizer removes Cc controls but retains some Unicode format characters. A terminal-specific display effect has not been verified, so this does not establish command execution or another stronger outcome.",
+    "claimed_root_cause": "Remote values are formatted as ordinary strings for CLI output without terminal-safe encoding; the filesystem filename sanitizer is not a terminal-display sanitizer.",
+    "trace": [
+      {
+        "kind": "entrypoint",
+        "file": "peer/protocol_chat.go",
+        "line": 40,
+        "scope": "ChatHandler",
+        "description": "Reads a framed message from the authenticated remote peer."
+      },
+      {
+        "kind": "propagation",
+        "file": "peer/protocol_chat.go",
+        "line": 46,
+        "scope": "ChatHandler verification",
+        "description": "Verifies the message signature, sender, recipient, and timestamp; the message text is not visibly escaped for terminal output."
+      },
+      {
+        "kind": "propagation",
+        "file": "peer/protocol_chat.go",
+        "line": 69,
+        "scope": "OnMessage callback",
+        "description": "Passes the verified message text to the CLI callback."
+      },
+      {
+        "kind": "sink",
+        "file": "main.go",
+        "line": 66,
+        "scope": "OnMessage terminal output",
+        "description": "Prints the remote text directly through a fixed fmt.Printf format string."
+      }
+    ],
+    "evidence": [
+      {
+        "file": "peer/protocol_chat.go",
+        "line": 24,
+        "description": "Direct chat frames are capped at 64 KiB, but the size cap does not escape terminal control characters."
+      },
+      {
+        "file": "peer/group.go",
+        "line": 298,
+        "description": "Accepted group text is passed to the OnGroupMessage callback."
+      },
+      {
+        "file": "main.go",
+        "line": 72,
+        "description": "The group callback prints the remote message text directly."
+      },
+      {
+        "file": "main.go",
+        "line": 186,
+        "description": "Direct-message history prints stored entry text without visible terminal escaping."
+      },
+      {
+        "file": "main.go",
+        "line": 300,
+        "description": "Group history prints stored entry text without visible terminal escaping."
+      },
+      {
+        "file": "main.go",
+        "line": 406,
+        "description": "Remote protocol metadata is printed directly after connecting."
+      },
+      {
+        "file": "main.go",
+        "line": 518,
+        "description": "Peerstore addresses, which can include remotely discovered address data, are printed directly."
+      },
+      {
+        "file": "peer/file.go",
+        "line": 110,
+        "description": "safeFileName removes Unicode Cc controls and path separators but preserves other runes, including Unicode Cf format characters."
+      },
+      {
+        "file": "peer/file.go",
+        "line": 274,
+        "description": "An accepted filename is included in the path passed to the OnFile callback."
+      },
+      {
+        "file": "main.go",
+        "line": 69,
+        "description": "The OnFile callback prints the path containing the accepted filename."
+      },
+      {
+        "file": "peer/file.go",
+        "line": 388,
+        "description": "A remote file refusal reason is included in an error string."
+      },
+      {
+        "file": "mailbox/client.go",
+        "line": 37,
+        "description": "A mailbox response error is turned into an error string without terminal encoding."
+      }
+    ],
+    "blockers": [
+      "No isolated PTY check established how the supported operator terminal displays ANSI control sequences or retained Unicode format characters. The available runner lacks the required OS-enforced network denial, empty allowlisted environment, read-only target and toolchain, scratch-only writes, explicit resource and time limits, and safe artifact-promotion controls, so target code and fixtures were not run."
+    ],
+    "validation_plan": {
+      "local": "When the required sandbox is available, use an offline PTY fixture with harmless dummy message text containing a bounded ANSI cursor or visibility control, plus harmless filenames containing U+202E or U+200B. Exercise the actual message, history, and OnFile formatting paths and compare the terminal display with the literal input. Stop after observing whether the display changes or reorders characters; use no live peers or executable file contents."
+    }
+  }
+]

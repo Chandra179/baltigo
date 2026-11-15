@@ -1,0 +1,110 @@
+{
+  "run_id": "baltigo-2026-11-15-run-1",
+  "repo": "github.com/Chandra179/baltigo",
+  "target": "/home/koala/Work/baltigo",
+  "source_ref": {
+    "commit": "d51058569412755e3f9df3716e9b331d1d7868ed",
+    "branch": "main",
+    "dirty": false
+  },
+  "profile": "standard",
+  "scope_paths": [],
+  "budget": null,
+  "execution_policy": "sandboxed-source-and-local-only",
+  "selected_companion_files": [
+    "PROTOCOLS-RPC-AND-MESSAGING.md",
+    "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md",
+    "DATA-ISOLATION-AND-LIFECYCLE.md",
+    "SUPPLY-CHAIN-AND-RELEASE.md"
+  ],
+  "prior_run_paths": [],
+  "prior_run_search": "No prior audit coverage-ledger.json found in the configured audit or visualization output locations.",
+  "shared_file_owners": {
+    "run-metadata.json": "parent",
+    "architecture.md": "parent",
+    "coverage-ledger.json": "parent",
+    "findings.json": "parent",
+    "REPORT.md": "parent",
+    "FINDINGS-DETAIL.md": "parent",
+    "NEEDS-VALIDATION.md": "parent"
+  },
+  "run_status": "complete",
+  "pre_recon_estimate": {
+    "reconnaissance_agent_invocations": 4,
+    "seeded_coverage_units": 22,
+    "implied_hunter_invocations": 7,
+    "mandatory_critic_invocations": "one post-wave and one distinct final-clean critic per standard coverage wave",
+    "candidate_validation_reserve": "one fresh Phase 3 verifier per unique candidate, plus one separate Phase 5 verifier per retained confirmed or needs_validation record",
+    "strict_budget": null,
+    "budget_gate_passed": true,
+    "rationale": "No strict budget was supplied; standard profile has enough agent capacity for one focused hunter wave, post-wave critic, final-clean critic, and per-candidate verification."
+  },
+  "post_wave_critic": {
+    "accepted_missing_units": 0,
+    "reassigned_units": 0,
+    "rationale": "Wave-8 filename unit closed with source evidence; fresh post-wave critic is next."
+  },
+  "wave3_hunter_invocations": 2,
+  "wave4_hunter_invocations": 2,
+  "wave5_hunter_invocations": 1,
+  "wave6_hunter_invocations": 1,
+  "final_clean_critic": {
+    "missing_units": 0,
+    "reassigned_units": 0,
+    "result": "clean",
+    "rationale": "Distinct final-clean critic after wave 8 returned no missing units or reassignments."
+  },
+  "wave7_hunter_invocations": 9,
+  "wave8_hunter_invocations": 1,
+  "wave8_post_wave_critic": {
+    "missing_units": 0,
+    "reassigned_units": 0,
+    "result": "clean"
+  },
+  "final_clean_critic_wave7": {
+    "result": "reassignments_required",
+    "reassigned_units": 12,
+    "rationale": "The independent final-clean critic found generic ledger outcomes for 12 earlier units and requires fresh path-specific evidence."
+  },
+  "phase3_candidate_validation": {
+    "unique_candidates": 10,
+    "needs_validation": 8,
+    "rejected": 2,
+    "confirmed": 0,
+    "fresh_verifiers": 10
+  },
+  "phase5_record_verification": {
+    "verified": 8,
+    "replacements": 0,
+    "fresh_reviewers": 8,
+    "result": "all retained needs_validation records independently verified"
+  },
+  "actual_agent_invocations": {
+    "reconnaissance": 4,
+    "hunters": 23,
+    "coverage_critics": 10,
+    "phase3_candidate_verifiers": 10,
+    "phase5_record_verifiers": 8,
+    "total": 55
+  },
+  "validation_execution": {
+    "target_builds_tests_or_fixtures_run": false,
+    "reason": "Required OS-enforced sandbox controls and safe artifact promotion are unavailable; target-controlled code was not executed."
+  },
+  "phase6_artifacts": {
+    "REPORT.md": "written",
+    "FINDINGS-DETAIL.md": "written",
+    "NEEDS-VALIDATION.md": "written"
+  },
+  "final_counts": {
+    "confirmed": 0,
+    "needs_validation": 8,
+    "rejected": 2,
+    "coverage_units": {
+      "covered": 14,
+      "candidate": 15,
+      "blocked": 0,
+      "deferred": 0
+    }
+  }
+}

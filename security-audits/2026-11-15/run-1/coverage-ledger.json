@@ -1,0 +1,2948 @@
+[
+  {
+    "coverage_id": "Dockerfile%23build%20stage::go.mod%20and%20go.sum%20dependency%20inputs::build::SUPPLY-CHAIN-AND-RELEASE.md%23Dependency%20and%20build-input%20attack%20classes",
+    "canonical_refs": {
+      "surface": "Dockerfile#build stage",
+      "boundary": "go.mod and go.sum dependency inputs",
+      "subsystem": "build",
+      "attack_class": "SUPPLY-CHAIN-AND-RELEASE.md#Dependency and build-input attack classes"
+    },
+    "surface": "Dockerfile#build stage",
+    "boundary": "go.mod and go.sum dependency inputs",
+    "subsystem": "build",
+    "attack_class": "SUPPLY-CHAIN-AND-RELEASE.md#Dependency and build-input attack classes",
+    "starting_paths": [
+      "Dockerfile",
+      "go.mod",
+      "go.sum",
+      "Makefile"
+    ],
+    "ordinary_attack_class_block": null,
+    "selected_companion_blocks": [
+      "SUPPLY-CHAIN-AND-RELEASE.md#Core discipline",
+      "SUPPLY-CHAIN-AND-RELEASE.md#Dependency and build-input attack classes",
+      "SUPPLY-CHAIN-AND-RELEASE.md#Universal moves",
+      "SUPPLY-CHAIN-AND-RELEASE.md#Validation rules"
+    ],
+    "excluded_blocks": [],
+    "prior_status": "none",
+    "attempts": [
+      {
+        "wave": 1,
+        "status": "covered",
+        "agent_id": "hunter_storage",
+        "reviewed_paths": [
+          "Dockerfile",
+          "go.mod",
+          "go.sum",
+          "Makefile"
+        ],
+        "local_checks": [
+          {
+            "agent_id": "hunter_storage",
+            "reviewed_paths": [
+              "Dockerfile",
+              "go.mod",
+              "go.sum",
+              "Makefile"
+            ],
+            "invariant": "Verify assigned build, DHT, persistence, or framing boundary from source.",
+            "method": "source",
+            "result": "See the hunter source review recorded for this unit.",
+            "artifact": null
+          }
+        ],
+        "result_fingerprints": [],
+        "unresolved": [],
+        "reassignment_reason": "The distinct final-clean critic found this earlier covered unit was represented in the ledger only by a generic summary pointer, not a path-specific invariant/result. A fresh check is required before closing it."
+      }
+    ],
+    "wave": 7,
+    "status": "covered",
+    "agent_id": "hunter_supplychain_recheck",
+    "reviewed_paths": [
+      "Dockerfile",
+      "go.mod",
+      "go.sum",
+      "Makefile",
+      ".dockerignore",
+      ".gitignore",
+      "README.md"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter_supplychain_recheck",
+        "reviewed_paths": [
+          "Dockerfile",
+          "go.mod",
+          "go.sum",
+          "Makefile",
+          ".dockerignore",
+          ".gitignore",
+          "README.md"
+        ],
+        "invariant": "Build inputs and local secrets must be integrity-bound and must not enter the shipped artifact without authorization.",
+        "method": "source",
+        "result": "Direct and indirect Go dependencies have explicit versions in go.mod, with checksums in go.sum; no replace directive or alternate dependency source is configured. Docker downloads modules before copying source and builds a static binary. The final image copies only that binary, and .dockerignore excludes .env, databases, runtime data, .git, and build output. No CI workflow, release-signing, artifact-promotion, or updater configuration is present. Docker base images use mutable tags and GOTOOLCHAIN=auto can select or fetch a toolchain, but source shows no lower-trust actor controlling those inputs or privileged build/release handoff establishing a boundary failure. No builds, downloads, tests, or scanners were run because sandbox controls are unavailable.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [],
+    "unresolved": [],
+    "hardening_notes": [
+      "Pin Docker base images by digest and make Go toolchain selection explicit for reproducible builds; no source-grounded exploit path was found."
+    ]
+  },
+  {
+    "coverage_id": "mailbox%2Fserver.go%23Protocol::mailbox%2Fserver.go%23Server.serve::mailbox::ATTACK-CLASSES.md%23Access%20control",
+    "canonical_refs": {
+      "surface": "mailbox/server.go#Protocol",
+      "boundary": "mailbox/server.go#Server.serve",
+      "subsystem": "mailbox",
+      "attack_class": "ATTACK-CLASSES.md#Access control"
+    },
+    "surface": "mailbox/server.go#Protocol",
+    "boundary": "mailbox/server.go#Server.serve",
+    "subsystem": "mailbox",
+    "attack_class": "ATTACK-CLASSES.md#Access control",
+    "starting_paths": [
+      "mailbox/server.go",
+      "relay/relay.go",
+      "access/access.go"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#Access control",
+    "selected_companion_blocks": [
+      "PROTOCOLS-RPC-AND-MESSAGING.md#Core discipline",
+      "PROTOCOLS-RPC-AND-MESSAGING.md#RPC identity and authorization attack classes",
+      "PROTOCOLS-RPC-AND-MESSAGING.md#Universal moves",
+      "PROTOCOLS-RPC-AND-MESSAGING.md#Validation rules"
+    ],
+    "excluded_blocks": [],
+    "prior_status": "none",
+    "attempts": [
+      {
+        "wave": 1,
+        "status": "covered",
+        "agent_id": "hunter_mailbox",
+        "reviewed_paths": [
+          "mailbox/server.go",
+          "relay/relay.go",
+          "access/access.go"
+        ],
+        "local_checks": [
+          {
+            "agent_id": "hunter_mailbox",
+            "reviewed_paths": [
+              "mailbox/server.go",
+              "relay/relay.go",
+              "access/access.go"
+            ],
+            "invariant": "Check the source-visible control for this assigned mailbox or relay boundary.",
+            "method": "source",
+            "result": "See the hunter source review recorded for this unit.",
+            "artifact": null
+          }
+        ],
+        "result_fingerprints": [],
+        "unresolved": [],
+        "reassignment_reason": "The distinct final-clean critic found this earlier covered unit was represented in the ledger only by a generic summary pointer, not a path-specific invariant/result. A fresh check is required before closing it."
+      }
+    ],
+    "wave": 7,
+    "status": "covered",
+    "agent_id": "hunter_mailbox_recheck",
+    "reviewed_paths": [
+      "mailbox/server.go",
+      "mailbox/client.go",
+      "relay/relay.go",
+      "access/access.go",
+      "config/config.go",
+      "README.md",
+      "mailbox/mailbox_test.go",
+      "relay/relay_test.go"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter_mailbox_recheck",
+        "reviewed_paths": [
+          "mailbox/server.go",
+          "mailbox/client.go",
+          "relay/relay.go",
+          "access/access.go",
+          "config/config.go",
+          "README.md",
+          "mailbox/mailbox_test.go",
+          "relay/relay_test.go"
+        ],
+        "invariant": "Mailbox operations must bind the caller and recipient to authenticated peer IDs and intended relay access policy.",
+        "method": "source",
+        "result": "The stream handler takes the caller ID from the authenticated connection. Server.serve checks it against the allowlist before dispatching every operation. Put also checks the destination; fetch and ack use only the caller’s mailbox bucket, so supplied ack IDs cannot address another peer’s records. An empty allowlist intentionally allows everyone, and CLI Run refuses to start with one unless RELAY_OPEN=true. Source tests cover denied callers, denied recipients, and the empty-allowlist startup guard. No CLI mailbox access-control bypass was found.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [],
+    "unresolved": [],
+    "hardening_notes": [
+      "The exported relay.Start function can be called directly with an empty allowlist, unlike CLI Run; if programmatic callers are in scope, enforce the startup invariant in Start."
+    ]
+  },
+  {
+    "coverage_id": "mailbox%2Fserver.go%23prune%20and%20ack::mailbox%2Fserver.go%23TTL%20expiration%20lifecycle::mailbox::DATA-ISOLATION-AND-LIFECYCLE.md%23Deletion%2C%20revocation%2C%20and%20lifecycle%20attack%20classes::mailbox-expiry-and-ack",
+    "canonical_refs": {
+      "surface": "mailbox/server.go#prune and ack",
+      "boundary": "mailbox/server.go#TTL expiration lifecycle",
+      "subsystem": "mailbox",
+      "attack_class": "DATA-ISOLATION-AND-LIFECYCLE.md#Deletion, revocation, and lifecycle attack classes",
+      "lifecycle": "mailbox-expiry-and-ack"
+    },
+    "surface": "mailbox/server.go#prune and ack",
+    "boundary": "mailbox/server.go#TTL expiration lifecycle",
+    "subsystem": "mailbox",
+    "attack_class": "DATA-ISOLATION-AND-LIFECYCLE.md#Deletion, revocation, and lifecycle attack classes",
+    "starting_paths": [
+      "mailbox/server.go",
+      "mailbox/client.go",
+      "peer/protocol_chat.go"
+    ],
+    "ordinary_attack_class_block": null,
+    "selected_companion_blocks": [
+      "DATA-ISOLATION-AND-LIFECYCLE.md#Core discipline",
+      "DATA-ISOLATION-AND-LIFECYCLE.md#Deletion, revocation, and lifecycle attack classes",
+      "DATA-ISOLATION-AND-LIFECYCLE.md#Universal moves",
+      "DATA-ISOLATION-AND-LIFECYCLE.md#Validation rules",
+      "PROTOCOLS-RPC-AND-MESSAGING.md#Core discipline",
+      "PROTOCOLS-RPC-AND-MESSAGING.md#Broker and queue isolation attack classes",
+      "PROTOCOLS-RPC-AND-MESSAGING.md#Universal moves",
+      "PROTOCOLS-RPC-AND-MESSAGING.md#Validation rules"
+    ],
+    "excluded_blocks": [],
+    "prior_status": "none",
+    "attempts": [
+      {
+        "wave": 1,
+        "status": "covered",
+        "agent_id": "hunter_mailbox",
+        "reviewed_paths": [
+          "mailbox/server.go",
+          "mailbox/client.go",
+          "peer/protocol_chat.go"
+        ],
+        "local_checks": [
+          {
+            "agent_id": "hunter_mailbox",
+            "reviewed_paths": [
+              "mailbox/server.go",
+              "mailbox/client.go",
+              "peer/protocol_chat.go"
+            ],
+            "invariant": "Check the source-visible control for this assigned mailbox or relay boundary.",
+            "method": "source",
+            "result": "See the hunter source review recorded for this unit.",
+            "artifact": null
+          }
+        ],
+        "result_fingerprints": [],
+        "unresolved": [],
+        "reassignment_reason": "The distinct final-clean critic found this earlier covered unit was represented in the ledger only by a generic summary pointer, not a path-specific invariant/result. A fresh check is required before closing it."
+      }
+    ],
+    "wave": 7,
+    "status": "covered",
+    "agent_id": "hunter_mailbox_recheck",
+    "reviewed_paths": [
+      "mailbox/server.go",
+      "mailbox/client.go",
+      "peer/protocol_chat.go",
+      "mailbox/mailbox_test.go"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter_mailbox_recheck",
+        "reviewed_paths": [
+          "mailbox/server.go",
+          "mailbox/client.go",
+          "peer/protocol_chat.go",
+          "mailbox/mailbox_test.go"
+        ],
+        "invariant": "Expired messages must not be delivered; successful or permanently unusable messages may be acknowledged only within the recipient’s mailbox, while transient delivery failures remain retryable.",
+        "method": "source",
+        "result": "The relay timestamps on insertion. Fetch deletes expired entries before returning them, and hourly prune removes expired entries and empty recipient buckets. Ack deletes sequence IDs only from the authenticated caller’s bucket. The client acknowledges only when its handler returns true; failed local persistence returns false and leaves the item retryable. Recipient processing decrypts and validates message identity, destination, signature, timestamp, allowlist, and deduplication before delivery. Tests cover unacked retention, expiry, and deletion of expired entries. No stale-delivery or cross-mailbox acknowledgement path was found.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [],
+    "unresolved": [],
+    "lifecycle": "mailbox message retention and acknowledgement",
+    "hardening_notes": []
+  },
+  {
+    "coverage_id": "mailbox%2Fserver.go%23put::mailbox%2Fserver.go%23MaxRecipients%20and%20MaxPerRecipient::mailbox::RESOURCE-EXHAUSTION-AND-AVAILABILITY.md%23Quota%20and%20scheduling%20attack%20classes",
+    "canonical_refs": {
+      "surface": "mailbox/server.go#put",
+      "boundary": "mailbox/server.go#MaxRecipients and MaxPerRecipient",
+      "subsystem": "mailbox",
+      "attack_class": "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Quota and scheduling attack classes"
+    },
+    "surface": "mailbox/server.go#put",
+    "boundary": "mailbox/server.go#MaxRecipients and MaxPerRecipient",
+    "subsystem": "mailbox",
+    "attack_class": "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Quota and scheduling attack classes",
+    "starting_paths": [
+      "mailbox/server.go",
+      "mailbox/client.go",
+      "relay/relay.go"
+    ],
+    "ordinary_attack_class_block": null,
+    "selected_companion_blocks": [
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Core discipline",
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Quota and scheduling attack classes",
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Universal moves",
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Validation rules",
+      "PROTOCOLS-RPC-AND-MESSAGING.md#Core discipline",
+      "PROTOCOLS-RPC-AND-MESSAGING.md#Broker and queue isolation attack classes",
+      "PROTOCOLS-RPC-AND-MESSAGING.md#Universal moves",
+      "PROTOCOLS-RPC-AND-MESSAGING.md#Validation rules"
+    ],
+    "excluded_blocks": [],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 1,
+    "status": "candidate",
+    "agent_id": "hunter_mailbox",
+    "reviewed_paths": [
+      "README.md",
+      "access/access.go",
+      "mailbox/server.go",
+      "relay/relay.go"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter_mailbox",
+        "reviewed_paths": [
+          "mailbox/server.go",
+          "relay/relay.go",
+          "access/access.go"
+        ],
+        "invariant": "Check the source-visible control for this assigned mailbox or relay boundary.",
+        "method": "source",
+        "result": "See the hunter source review recorded for this unit.",
+        "artifact": null
+      },
+      {
+        "agent_id": "verify_mailbox_budget",
+        "reviewed_paths": [
+          "mailbox/server.go",
+          "relay/relay.go",
+          "access/access.go",
+          "README.md"
+        ],
+        "invariant": "Mailbox admission should bound aggregate persistent payload, not only per-blob, per-recipient, and recipient counts.",
+        "method": "source",
+        "result": "Phase 3 independently retained needs_validation. Source caps each blob at 70 KiB, each recipient at 200 active messages, and recipients at 10,000, permitting about 133.5 GiB of payload; hourly expiry cleanup bounds retention but does not lower the configured maximum. Whether this exhausts a shared resource depends on the deployed RELAY_DB capacity/quota and who can write under the live allowlist.",
+        "artifact": null
+      },
+      {
+        "agent_id": "final_mailbox",
+        "reviewed_paths": [
+          "mailbox/server.go",
+          "relay/relay.go",
+          "README.md"
+        ],
+        "invariant": "Final record must accurately state the current source trace, unresolved decisive blocker, safe validation plan, and stable fingerprint.",
+        "method": "source",
+        "result": "Phase 5 independent final-record verification returned verified for baltigo/mailbox/global-payload-budget; source claims, line references, blocker, plan, and needs_validation verdict were confirmed without running target code.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [
+      "baltigo/mailbox/global-payload-budget"
+    ],
+    "unresolved": [
+      "The deployed RELAY_DB volume capacity and enforced quota are not source-visible; compare them with the configured maximum of 10,000 × 200 × 70 KiB payload and inspect effective mailbox writer access."
+    ],
+    "candidate_decisions": [
+      {
+        "fingerprint": "baltigo/mailbox/global-payload-budget",
+        "decision": "needs_validation",
+        "verifier": "verify_mailbox_budget",
+        "summary": "Phase 3 independently retained needs_validation. Source caps each blob at 70 KiB, each recipient at 200 active messages, and recipients at 10,000, permitting about 133.5 GiB of payload; hourly expiry cleanup bounds retention but does not lower the configured maximum. Whether this exhausts a shared resource depends on the deployed RELAY_DB capacity/quota and who can write under the live allowlist.",
+        "final_record_verification": {
+          "decision": "verified",
+          "verifier": "final_mailbox"
+        }
+      }
+    ]
+  },
+  {
+    "coverage_id": "main.go%23OnMessage%20and%20OnGroupMessage::main.go%23terminal%20output%20callbacks::main::ATTACK-CLASSES.md%23Injection",
+    "canonical_refs": {
+      "surface": "main.go#OnMessage and OnGroupMessage",
+      "boundary": "main.go#terminal output callbacks",
+      "subsystem": "main",
+      "attack_class": "ATTACK-CLASSES.md#Injection"
+    },
+    "surface": "main.go#OnMessage and OnGroupMessage",
+    "boundary": "main.go#terminal output callbacks",
+    "subsystem": "main",
+    "attack_class": "ATTACK-CLASSES.md#Injection",
+    "starting_paths": [
+      "main.go",
+      "peer/protocol_chat.go",
+      "peer/group.go",
+      "store/store.go"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#Injection",
+    "selected_companion_blocks": [],
+    "excluded_blocks": [],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 1,
+    "status": "candidate",
+    "agent_id": "hunter_chat",
+    "reviewed_paths": [
+      "mailbox/client.go",
+      "main.go",
+      "peer/connect.go",
+      "peer/dht.go",
+      "peer/file.go",
+      "peer/group.go",
+      "peer/message.go",
+      "peer/peer.go",
+      "peer/protocol_chat.go",
+      "store/store.go"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter_chat",
+        "reviewed_paths": [
+          "main.go",
+          "peer/protocol_chat.go",
+          "peer/message.go",
+          "peer/group.go",
+          "store/store.go"
+        ],
+        "invariant": "Verify the assigned peer-message, replay, receipt, or output security invariant.",
+        "method": "source",
+        "result": "See the hunter source review recorded for this unit.",
+        "artifact": null
+      },
+      {
+        "agent_id": "verify_terminal_output",
+        "reviewed_paths": [
+          "peer/protocol_chat.go",
+          "main.go",
+          "peer/group.go",
+          "peer/file.go",
+          "mailbox/client.go",
+          "peer/dht.go",
+          "peer/connect.go",
+          "peer/peer.go",
+          "store/store.go"
+        ],
+        "invariant": "Remote values that reach CLI output should be encoded for terminal display, independently of filesystem or message validation.",
+        "method": "source",
+        "result": "Phase 3 retained needs_validation across live/history chat, group output, remote metadata/addresses, errors, and filenames. Remote message/error fields are interpolated with fixed printf formats; the format strings are safe, but the values are not terminal-escaped. safeFileName removes Cc controls but preserves Unicode Cf formatting characters. No PTY observation established a display effect.",
+        "artifact": null
+      },
+      {
+        "agent_id": "critic_wave2",
+        "reviewed_paths": [
+          "peer/protocol_chat.go",
+          "peer/group.go",
+          "peer/file.go",
+          "main.go",
+          "mailbox/client.go",
+          "peer/dht.go",
+          "peer/connect.go",
+          "peer/peer.go",
+          "store/store.go"
+        ],
+        "invariant": "Final record must accurately state the current source trace, unresolved decisive blocker, safe validation plan, and stable fingerprint.",
+        "method": "source",
+        "result": "Phase 5 independent final-record verification returned verified for baltigo:terminal:remote-message-control-codes; source claims, line references, blocker, plan, and needs_validation verdict were confirmed without running target code.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [
+      "baltigo:terminal:remote-message-control-codes"
+    ],
+    "unresolved": [
+      "No isolated PTY check established whether the supported terminal interprets ANSI controls or renders retained Unicode format characters deceptively; required OS-enforced sandbox and artifact-promotion controls are unavailable."
+    ],
+    "candidate_decisions": [
+      {
+        "fingerprint": "baltigo:terminal:remote-message-control-codes",
+        "decision": "needs_validation",
+        "verifier": "verify_terminal_output",
+        "summary": "Phase 3 retained needs_validation across live/history chat, group output, remote metadata/addresses, errors, and filenames. Remote message/error fields are interpolated with fixed printf formats; the format strings are safe, but the values are not terminal-escaped. safeFileName removes Cc controls but preserves Unicode Cf formatting characters. No PTY observation established a display effect.",
+        "final_record_verification": {
+          "decision": "verified",
+          "verifier": "critic_wave2"
+        }
+      }
+    ]
+  },
+  {
+    "coverage_id": "main.go%23handleConnect%20and%20find::main.go%23terminal%20output%20of%20remote%20protocol%20metadata::main::ATTACK-CLASSES.md%23Injection",
+    "canonical_refs": {
+      "surface": "main.go#handleConnect and find",
+      "boundary": "main.go#terminal output of remote protocol metadata",
+      "subsystem": "main",
+      "attack_class": "ATTACK-CLASSES.md#Injection"
+    },
+    "surface": "main.go#handleConnect and find",
+    "boundary": "main.go#terminal output of remote protocol metadata",
+    "subsystem": "main",
+    "attack_class": "ATTACK-CLASSES.md#Injection",
+    "starting_paths": [
+      "main.go",
+      "peer/connect.go",
+      "peer/dht.go",
+      "go.mod"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#Injection",
+    "selected_companion_blocks": [
+      "PROTOCOLS-RPC-AND-MESSAGING.md#Core discipline",
+      "PROTOCOLS-RPC-AND-MESSAGING.md#RPC identity and authorization attack classes",
+      "PROTOCOLS-RPC-AND-MESSAGING.md#Universal moves",
+      "PROTOCOLS-RPC-AND-MESSAGING.md#Validation rules"
+    ],
+    "excluded_blocks": [
+      {
+        "block": "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Resource accumulation attack classes",
+        "reason": "The assigned boundary is terminal rendering of remote metadata, not resource accumulation."
+      },
+      {
+        "block": "PROTOCOLS-RPC-AND-MESSAGING.md#Replay, ordering, and transaction attack classes",
+        "reason": "The assigned output path does not mutate protocol state or depend on replay semantics."
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 4,
+    "status": "candidate",
+    "agent_id": "hunter_terminal_metadata",
+    "reviewed_paths": [
+      "go.mod",
+      "mailbox/client.go",
+      "main.go",
+      "peer/connect.go",
+      "peer/dht.go",
+      "peer/file.go",
+      "peer/group.go",
+      "peer/peer.go",
+      "peer/protocol_chat.go",
+      "store/store.go"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter_terminal_metadata",
+        "reviewed_paths": [
+          "main.go",
+          "peer/connect.go",
+          "peer/dht.go",
+          "go.mod"
+        ],
+        "invariant": "Remote-controlled protocol identifiers and peer addresses should be escaped or otherwise safe before terminal rendering.",
+        "method": "source",
+        "result": "After connecting, handleConnect reads remote supported protocol IDs from the peerstore and prints them directly. DHT discovery results are copied into the peerstore, and find prints the addresses directly. No terminal escaping is visible in these paths. Source review of pinned dependencies found protocol identifiers are string values populated from Identify metadata and multiaddr Unix paths convert bytes to strings. Terminal-specific interpretation was not tested because required sandbox controls are unavailable.",
+        "artifact": null
+      },
+      {
+        "agent_id": "verify_terminal_output",
+        "reviewed_paths": [
+          "peer/protocol_chat.go",
+          "main.go",
+          "peer/group.go",
+          "peer/file.go",
+          "mailbox/client.go",
+          "peer/dht.go",
+          "peer/connect.go",
+          "peer/peer.go",
+          "store/store.go"
+        ],
+        "invariant": "Remote values that reach CLI output should be encoded for terminal display, independently of filesystem or message validation.",
+        "method": "source",
+        "result": "Phase 3 retained needs_validation across live/history chat, group output, remote metadata/addresses, errors, and filenames. Remote message/error fields are interpolated with fixed printf formats; the format strings are safe, but the values are not terminal-escaped. safeFileName removes Cc controls but preserves Unicode Cf formatting characters. No PTY observation established a display effect.",
+        "artifact": null
+      },
+      {
+        "agent_id": "critic_wave2",
+        "reviewed_paths": [
+          "peer/protocol_chat.go",
+          "peer/group.go",
+          "peer/file.go",
+          "main.go",
+          "mailbox/client.go",
+          "peer/dht.go",
+          "peer/connect.go",
+          "peer/peer.go",
+          "store/store.go"
+        ],
+        "invariant": "Final record must accurately state the current source trace, unresolved decisive blocker, safe validation plan, and stable fingerprint.",
+        "method": "source",
+        "result": "Phase 5 independent final-record verification returned verified for baltigo:terminal:remote-message-control-codes; source claims, line references, blocker, plan, and needs_validation verdict were confirmed without running target code.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [
+      "baltigo:terminal:remote-message-control-codes"
+    ],
+    "unresolved": [
+      "No isolated PTY check established whether the supported terminal interprets ANSI controls or renders retained Unicode format characters deceptively; required OS-enforced sandbox and artifact-promotion controls are unavailable."
+    ],
+    "hardening_notes": [],
+    "candidate_decisions": [
+      {
+        "fingerprint": "baltigo:terminal:remote-message-control-codes",
+        "decision": "needs_validation",
+        "verifier": "verify_terminal_output",
+        "summary": "Phase 3 retained needs_validation across live/history chat, group output, remote metadata/addresses, errors, and filenames. Remote message/error fields are interpolated with fixed printf formats; the format strings are safe, but the values are not terminal-escaped. safeFileName removes Cc controls but preserves Unicode Cf formatting characters. No PTY observation established a display effect.",
+        "final_record_verification": {
+          "decision": "verified",
+          "verifier": "critic_wave2"
+        }
+      }
+    ]
+  },
+  {
+    "coverage_id": "main.go%23handleHistory%20and%20handleGroup%20history%20output::main.go%23terminal%20rendering%20of%20stored%20remote%20message%20text::main::ATTACK-CLASSES.md%23Injection",
+    "canonical_refs": {
+      "surface": "main.go#handleHistory and handleGroup history output",
+      "boundary": "main.go#terminal rendering of stored remote message text",
+      "subsystem": "main",
+      "attack_class": "ATTACK-CLASSES.md#Injection"
+    },
+    "surface": "main.go#handleHistory and handleGroup history output",
+    "boundary": "main.go#terminal rendering of stored remote message text",
+    "subsystem": "main",
+    "attack_class": "ATTACK-CLASSES.md#Injection",
+    "starting_paths": [
+      "main.go",
+      "store/store.go",
+      "peer/group.go"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#Injection",
+    "selected_companion_blocks": [],
+    "excluded_blocks": [
+      {
+        "block": "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Resource accumulation attack classes",
+        "reason": "This unit reviews the interpretation of stored text at a terminal sink, not resource growth."
+      },
+      {
+        "block": "PROTOCOLS-RPC-AND-MESSAGING.md#RPC identity and authorization attack classes",
+        "reason": "The message provenance and authorization path is covered by separate protocol units; this unit starts from stored remote text and checks terminal rendering."
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 3,
+    "status": "candidate",
+    "agent_id": "hunter_terminal_history",
+    "reviewed_paths": [
+      "mailbox/client.go",
+      "main.go",
+      "peer/connect.go",
+      "peer/dht.go",
+      "peer/file.go",
+      "peer/group.go",
+      "peer/peer.go",
+      "peer/protocol_chat.go",
+      "store/store.go"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter_terminal_history",
+        "reviewed_paths": [
+          "main.go",
+          "peer/group.go",
+          "peer/peer.go",
+          "peer/protocol_chat.go",
+          "store/store.go"
+        ],
+        "invariant": "Remote message text must be escaped or otherwise made safe before it is rendered in the local terminal, including from history.",
+        "method": "source",
+        "result": "Direct incoming messages are signature-verified and stored; group messages pass allowlist, decryption, timestamp, and nonce checks before storage. Both history commands retrieve stored text and pass it directly to fmt.Printf without source-visible terminal escaping. Live callbacks use the same pattern, establishing the same rendering root cause. Terminal-specific interpretation and impact were not tested because required sandbox controls are unavailable.",
+        "artifact": null
+      },
+      {
+        "agent_id": "verify_terminal_output",
+        "reviewed_paths": [
+          "peer/protocol_chat.go",
+          "main.go",
+          "peer/group.go",
+          "peer/file.go",
+          "mailbox/client.go",
+          "peer/dht.go",
+          "peer/connect.go",
+          "peer/peer.go",
+          "store/store.go"
+        ],
+        "invariant": "Remote values that reach CLI output should be encoded for terminal display, independently of filesystem or message validation.",
+        "method": "source",
+        "result": "Phase 3 retained needs_validation across live/history chat, group output, remote metadata/addresses, errors, and filenames. Remote message/error fields are interpolated with fixed printf formats; the format strings are safe, but the values are not terminal-escaped. safeFileName removes Cc controls but preserves Unicode Cf formatting characters. No PTY observation established a display effect.",
+        "artifact": null
+      },
+      {
+        "agent_id": "critic_wave2",
+        "reviewed_paths": [
+          "peer/protocol_chat.go",
+          "peer/group.go",
+          "peer/file.go",
+          "main.go",
+          "mailbox/client.go",
+          "peer/dht.go",
+          "peer/connect.go",
+          "peer/peer.go",
+          "store/store.go"
+        ],
+        "invariant": "Final record must accurately state the current source trace, unresolved decisive blocker, safe validation plan, and stable fingerprint.",
+        "method": "source",
+        "result": "Phase 5 independent final-record verification returned verified for baltigo:terminal:remote-message-control-codes; source claims, line references, blocker, plan, and needs_validation verdict were confirmed without running target code.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [
+      "baltigo:terminal:remote-message-control-codes"
+    ],
+    "unresolved": [
+      "No isolated PTY check established whether the supported terminal interprets ANSI controls or renders retained Unicode format characters deceptively; required OS-enforced sandbox and artifact-promotion controls are unavailable."
+    ],
+    "hardening_notes": [],
+    "candidate_decisions": [
+      {
+        "fingerprint": "baltigo:terminal:remote-message-control-codes",
+        "decision": "needs_validation",
+        "verifier": "verify_terminal_output",
+        "summary": "Phase 3 retained needs_validation across live/history chat, group output, remote metadata/addresses, errors, and filenames. Remote message/error fields are interpolated with fixed printf formats; the format strings are safe, but the values are not terminal-escaped. safeFileName removes Cc controls but preserves Unicode Cf formatting characters. No PTY observation established a display effect.",
+        "final_record_verification": {
+          "decision": "verified",
+          "verifier": "critic_wave2"
+        }
+      }
+    ]
+  },
+  {
+    "coverage_id": "peer%2Fdht.go%23InitDHT%20and%20FindPeers::main.go%23handleDHT%20peerstore%20insertion::peer::PROTOCOLS-RPC-AND-MESSAGING.md%23RPC%20identity%20and%20authorization%20attack%20classes",
+    "canonical_refs": {
+      "surface": "peer/dht.go#InitDHT and FindPeers",
+      "boundary": "main.go#handleDHT peerstore insertion",
+      "subsystem": "peer",
+      "attack_class": "PROTOCOLS-RPC-AND-MESSAGING.md#RPC identity and authorization attack classes"
+    },
+    "surface": "peer/dht.go#InitDHT and FindPeers",
+    "boundary": "main.go#handleDHT peerstore insertion",
+    "subsystem": "peer",
+    "attack_class": "PROTOCOLS-RPC-AND-MESSAGING.md#RPC identity and authorization attack classes",
+    "starting_paths": [
+      "peer/dht.go",
+      "peer/connect.go",
+      "main.go",
+      "access/access.go"
+    ],
+    "ordinary_attack_class_block": null,
+    "selected_companion_blocks": [
+      "PROTOCOLS-RPC-AND-MESSAGING.md#Core discipline",
+      "PROTOCOLS-RPC-AND-MESSAGING.md#RPC identity and authorization attack classes",
+      "PROTOCOLS-RPC-AND-MESSAGING.md#Universal moves",
+      "PROTOCOLS-RPC-AND-MESSAGING.md#Validation rules"
+    ],
+    "excluded_blocks": [],
+    "prior_status": "none",
+    "attempts": [
+      {
+        "wave": 1,
+        "status": "covered",
+        "agent_id": "hunter_storage",
+        "reviewed_paths": [
+          "peer/dht.go",
+          "peer/connect.go",
+          "main.go",
+          "peer/peer.go",
+          "access/access.go"
+        ],
+        "local_checks": [
+          {
+            "agent_id": "hunter_storage",
+            "reviewed_paths": [
+              "peer/dht.go",
+              "peer/connect.go",
+              "main.go",
+              "peer/peer.go",
+              "access/access.go"
+            ],
+            "invariant": "Verify assigned build, DHT, persistence, or framing boundary from source.",
+            "method": "source",
+            "result": "See the hunter source review recorded for this unit.",
+            "artifact": null
+          }
+        ],
+        "result_fingerprints": [],
+        "unresolved": [],
+        "reassignment_reason": "The distinct final-clean critic found this earlier covered unit was represented in the ledger only by a generic summary pointer, not a path-specific invariant/result. A fresh check is required before closing it."
+      }
+    ],
+    "wave": 7,
+    "status": "covered",
+    "agent_id": "hunter_peer_dht_recheck",
+    "reviewed_paths": [
+      "peer/dht.go",
+      "peer/connect.go",
+      "peer/peer.go",
+      "peer/protocol_chat.go",
+      "access/access.go",
+      "main.go",
+      "store/store.go",
+      "relay/relay.go",
+      "config/config.go",
+      "go.mod"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter_peer_dht_recheck",
+        "reviewed_paths": [
+          "peer/dht.go",
+          "peer/connect.go",
+          "peer/peer.go",
+          "peer/protocol_chat.go",
+          "access/access.go",
+          "main.go",
+          "store/store.go",
+          "relay/relay.go",
+          "config/config.go",
+          "go.mod"
+        ],
+        "invariant": "DHT discovery must not impersonate a peer or grant application authority merely by returning its ID and addresses.",
+        "method": "source",
+        "result": "InitDHT uses the configured /baltigo DHT and relay bootstrap. RoutingDiscovery finds provider AddrInfo records; main.handleDHT adds addresses to the peerstore but does not connect to them or modify contacts. Store.Resolve accepts a contact name or explicitly supplied valid peer ID, and send is operator-selected. Peer.Connect and Host.NewStream target the requested peer ID, whose libp2p identity is authenticated; ChatHandler binds the signed sender to that authenticated stream peer. The pinned DHT provider handler accepts a provider record only when its ID matches the authenticated RPC sender. Forged addresses can affect discovery/connection availability, but do not authenticate an attacker as another identity or bypass message authorization. Discovery poisoning/censorship is covered separately. No source-grounded identity/authorization failure remains.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [],
+    "unresolved": [],
+    "hardening_notes": []
+  },
+  {
+    "coverage_id": "peer%2Fdht.go%23RoutingDiscovery::peer%2Fdht.go%23provider%20records%20for%20rendezvous%20discovery::peer::PROTOCOLS-RPC-AND-MESSAGING.md%23RPC%20identity%20and%20authorization%20attack%20classes",
+    "canonical_refs": {
+      "surface": "peer/dht.go#RoutingDiscovery",
+      "boundary": "peer/dht.go#provider records for rendezvous discovery",
+      "subsystem": "peer",
+      "attack_class": "PROTOCOLS-RPC-AND-MESSAGING.md#RPC identity and authorization attack classes"
+    },
+    "surface": "peer/dht.go#RoutingDiscovery",
+    "boundary": "peer/dht.go#provider records for rendezvous discovery",
+    "subsystem": "peer",
+    "attack_class": "PROTOCOLS-RPC-AND-MESSAGING.md#RPC identity and authorization attack classes",
+    "starting_paths": [
+      "peer/dht.go",
+      "main.go",
+      "config/config.go",
+      "relay/relay.go",
+      "peer/connect.go",
+      "go.mod"
+    ],
+    "ordinary_attack_class_block": null,
+    "selected_companion_blocks": [
+      "PROTOCOLS-RPC-AND-MESSAGING.md#Core discipline",
+      "PROTOCOLS-RPC-AND-MESSAGING.md#RPC identity and authorization attack classes",
+      "PROTOCOLS-RPC-AND-MESSAGING.md#Universal moves",
+      "PROTOCOLS-RPC-AND-MESSAGING.md#Validation rules",
+      "SUPPLY-CHAIN-AND-RELEASE.md#Core discipline",
+      "SUPPLY-CHAIN-AND-RELEASE.md#Dependency and build-input attack classes",
+      "SUPPLY-CHAIN-AND-RELEASE.md#Universal moves",
+      "SUPPLY-CHAIN-AND-RELEASE.md#Validation rules"
+    ],
+    "excluded_blocks": [],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 2,
+    "status": "candidate",
+    "agent_id": "hunter_dht",
+    "reviewed_paths": [
+      "access/access.go",
+      "config/config.go",
+      "go.mod",
+      "main.go",
+      "peer/dht.go",
+      "peer/peer.go",
+      "relay/relay.go"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter_dht",
+        "reviewed_paths": [
+          "peer/dht.go",
+          "relay/relay.go",
+          "access/access.go",
+          "peer/peer.go",
+          "main.go",
+          "config/config.go",
+          "go.mod"
+        ],
+        "invariant": "Only authorized participants should influence rendezvous discovery; discovered identities must not bypass local contact authorization.",
+        "method": "source",
+        "result": "Peers use the known /baltigo protocol prefix but configure no DHT query or routing-table peer filter. The relay host and DHT server have no application membership gate; RelayAllowlist applies to circuit relay and mailbox, not DHT. Client connection gating permits outbound dials; results are added to the peerstore. Pinned DHT code requires a provider ID to match the authenticated RPC sender, so participants can advertise themselves but not another identity. Contacts remain separately resolved locally, limiting visible impact to discovery integrity/availability. The targeted provider-censorship result and pinned-version advisory applicability remain unresolved; no runtime check was run because sandbox controls are unavailable.",
+        "artifact": null
+      },
+      {
+        "agent_id": "verify_dht_censorship",
+        "reviewed_paths": [
+          "relay/relay.go",
+          "peer/dht.go",
+          "main.go",
+          "go.mod"
+        ],
+        "invariant": "Provider-based rendezvous should return honest providers despite untrusted DHT participation.",
+        "method": "source",
+        "result": "Phase 3 retained needs_validation, not a confirmed dependency vulnerability. The code uses provider-record discovery over the pinned v0.42.2 dependency, but advisory metadata disagrees on version applicability and no bounded test established suppression of an honest provider.",
+        "artifact": null
+      },
+      {
+        "agent_id": "final_dht_censorship",
+        "reviewed_paths": [
+          "peer/dht.go",
+          "relay/relay.go",
+          "main.go",
+          "go.mod"
+        ],
+        "invariant": "Final record must accurately state the current source trace, unresolved decisive blocker, safe validation plan, and stable fingerprint.",
+        "method": "source",
+        "result": "Phase 5 independent final-record verification returned verified for baltigo:dht:public-rendezvous-provider-censorship; source claims, line references, blocker, plan, and needs_validation verdict were confirmed without running target code.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [
+      "baltigo:dht:public-rendezvous-provider-censorship"
+    ],
+    "unresolved": [
+      "GHSA-mqr9-hjr8-2m9w lists affected versions through v0.20.0 while GO-2024-3218 metadata lists all versions with no known fix, so applicability to pinned v0.42.2 is unresolved.",
+      "No isolated fixture established provider suppression for Baltigo rendezvous keys; required sandbox controls are unavailable.",
+      "The repository does not establish whether deployment ingress restricts participation in the /baltigo DHT."
+    ],
+    "hardening_notes": [
+      "A custom protocol prefix isolates a DHT namespace but does not authenticate membership; upstream confirmation or a bounded pinned-version fixture would resolve advisory applicability."
+    ],
+    "candidate_decisions": [
+      {
+        "fingerprint": "baltigo:dht:public-rendezvous-provider-censorship",
+        "decision": "needs_validation",
+        "verifier": "verify_dht_censorship",
+        "summary": "Phase 3 retained needs_validation, not a confirmed dependency vulnerability. The code uses provider-record discovery over the pinned v0.42.2 dependency, but advisory metadata disagrees on version applicability and no bounded test established suppression of an honest provider.",
+        "final_record_verification": {
+          "decision": "verified",
+          "verifier": "final_dht_censorship"
+        }
+      }
+    ]
+  },
+  {
+    "coverage_id": "peer%2Ffile.go%23FileProtocol::peer%2Ffile.go%23fileSlots::peer::RESOURCE-EXHAUSTION-AND-AVAILABILITY.md%23Quota%20and%20scheduling%20attack%20classes",
+    "canonical_refs": {
+      "surface": "peer/file.go#FileProtocol",
+      "boundary": "peer/file.go#fileSlots",
+      "subsystem": "peer",
+      "attack_class": "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Quota and scheduling attack classes"
+    },
+    "surface": "peer/file.go#FileProtocol",
+    "boundary": "peer/file.go#fileSlots",
+    "subsystem": "peer",
+    "attack_class": "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Quota and scheduling attack classes",
+    "starting_paths": [
+      "peer/file.go",
+      "peer/peer.go"
+    ],
+    "ordinary_attack_class_block": null,
+    "selected_companion_blocks": [
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Core discipline",
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Quota and scheduling attack classes",
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Universal moves",
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Validation rules"
+    ],
+    "excluded_blocks": [],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 1,
+    "status": "candidate",
+    "agent_id": "hunter_files",
+    "reviewed_paths": [
+      "access/access.go",
+      "peer/file.go",
+      "peer/file_test.go",
+      "peer/peer.go",
+      "store/store.go"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter_files",
+        "reviewed_paths": [
+          "peer/file.go",
+          "peer/peer.go",
+          "peer/file_test.go",
+          "access/access.go",
+          "store/store.go"
+        ],
+        "invariant": "Verify the assigned file/group trust boundary and its controlling limits.",
+        "method": "source",
+        "result": "See the hunter source review recorded for this unit.",
+        "artifact": null
+      },
+      {
+        "agent_id": "verify_file_slots",
+        "reviewed_paths": [
+          "peer/file.go",
+          "peer/file_test.go",
+          "access/access.go",
+          "store/store.go"
+        ],
+        "invariant": "An authorized sender should not be able to retain all shared receive slots indefinitely with negligible progress.",
+        "method": "source",
+        "result": "Phase 3 retained needs_validation. Two allowed, saved-contact senders can each reserve one of two slots; per-read deadline refresh permits transfer time to extend while bytes continue. The third-offer busy result and practical cross-contact impact were not observed in a bounded fixture.",
+        "artifact": null
+      },
+      {
+        "agent_id": "final_file_slots",
+        "reviewed_paths": [
+          "peer/file.go",
+          "peer/file_test.go",
+          "access/access.go"
+        ],
+        "invariant": "Final record must accurately state the current source trace, unresolved decisive blocker, safe validation plan, and stable fingerprint.",
+        "method": "source",
+        "result": "Phase 5 independent final-record verification returned verified for baltigo:file-transfer:slow-reader-holds-slots; source claims, line references, blocker, plan, and needs_validation verdict were confirmed without running target code.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [
+      "baltigo:file-transfer:slow-reader-holds-slots"
+    ],
+    "unresolved": [
+      "The runner lacks required OS-enforced sandbox controls; two-stream slot retention and third-offer behavior were not observed with the pinned transport."
+    ],
+    "candidate_decisions": [
+      {
+        "fingerprint": "baltigo:file-transfer:slow-reader-holds-slots",
+        "decision": "needs_validation",
+        "verifier": "verify_file_slots",
+        "summary": "Phase 3 retained needs_validation. Two allowed, saved-contact senders can each reserve one of two slots; per-read deadline refresh permits transfer time to extend while bytes continue. The third-offer busy result and practical cross-contact impact were not observed in a bounded fixture.",
+        "final_record_verification": {
+          "decision": "verified",
+          "verifier": "final_file_slots"
+        }
+      }
+    ]
+  },
+  {
+    "coverage_id": "peer%2Ffile.go%23FileProtocol::peer%2Ffile.go%23receiveFile::peer::ATTACK-CLASSES.md%23Resource%20and%20file%20handling",
+    "canonical_refs": {
+      "surface": "peer/file.go#FileProtocol",
+      "boundary": "peer/file.go#receiveFile",
+      "subsystem": "peer",
+      "attack_class": "ATTACK-CLASSES.md#Resource and file handling"
+    },
+    "surface": "peer/file.go#FileProtocol",
+    "boundary": "peer/file.go#receiveFile",
+    "subsystem": "peer",
+    "attack_class": "ATTACK-CLASSES.md#Resource and file handling",
+    "starting_paths": [
+      "peer/file.go",
+      "peer/peer.go",
+      "store/store.go"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#Resource and file handling",
+    "selected_companion_blocks": [
+      "PROTOCOLS-RPC-AND-MESSAGING.md#Core discipline",
+      "PROTOCOLS-RPC-AND-MESSAGING.md#RPC identity and authorization attack classes",
+      "PROTOCOLS-RPC-AND-MESSAGING.md#Universal moves",
+      "PROTOCOLS-RPC-AND-MESSAGING.md#Validation rules"
+    ],
+    "excluded_blocks": [],
+    "prior_status": "none",
+    "attempts": [
+      {
+        "wave": 1,
+        "status": "covered",
+        "agent_id": "hunter_files",
+        "reviewed_paths": [
+          "peer/file.go",
+          "peer/file_test.go",
+          "peer/peer.go",
+          "access/access.go",
+          "store/store.go",
+          "wire/wire.go"
+        ],
+        "local_checks": [
+          {
+            "agent_id": "hunter_files",
+            "reviewed_paths": [
+              "peer/file.go",
+              "peer/file_test.go",
+              "peer/peer.go",
+              "access/access.go",
+              "store/store.go",
+              "wire/wire.go"
+            ],
+            "invariant": "Verify the assigned file/group trust boundary and its controlling limits.",
+            "method": "source",
+            "result": "See the hunter source review recorded for this unit.",
+            "artifact": null
+          }
+        ],
+        "result_fingerprints": [],
+        "unresolved": [],
+        "reassignment_reason": "The distinct final-clean critic found this earlier covered unit was represented in the ledger only by a generic summary pointer, not a path-specific invariant/result. A fresh check is required before closing it."
+      }
+    ],
+    "wave": 7,
+    "status": "covered",
+    "agent_id": "hunter_file_recheck",
+    "reviewed_paths": [
+      "peer/file.go",
+      "peer/peer.go",
+      "access/access.go",
+      "store/store.go",
+      "wire/wire.go",
+      "peer/file_test.go"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter_file_recheck",
+        "reviewed_paths": [
+          "peer/file.go",
+          "peer/peer.go",
+          "access/access.go",
+          "store/store.go",
+          "wire/wire.go",
+          "peer/file_test.go"
+        ],
+        "invariant": "A remote file offer must be authenticated, authorized, bounded, and confined to the configured download directory without overwriting existing files.",
+        "method": "source",
+        "result": "receiveFile binds the signed offer sender and recipient to the authenticated stream peer and local host, checks version/hash/timestamp, then requires peer-allowlist permission and saved-contact membership. It rejects empty or over-limit files; frames are bounded, offer reads have a deadline, and two transfers may run concurrently. safeFileName strips path components and control characters. Downloads use os.Root, exclusive .part creation, exact-size streaming, SHA-256 verification, failure cleanup, and no-replace commit. Existing tests cover hostile names, symlinks, overwrite attempts, tampering, truncation, contact/allowlist refusal, and size limits. The separately assigned slow-reader candidate concerns refreshed idle deadlines holding slots; no additional file-write escape, overwrite, or authentication defect was found. No code/tests were run because sandbox controls are unavailable.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [],
+    "unresolved": [],
+    "hardening_notes": []
+  },
+  {
+    "coverage_id": "peer%2Ffile.go%23receiveFile%20and%20recordFile::main.go%23OnFile%20and%20history%20terminal%20rendering%20of%20sender-controlled%20file%20names::main::ATTACK-CLASSES.md%23Injection",
+    "canonical_refs": {
+      "surface": "peer/file.go#receiveFile and recordFile",
+      "boundary": "main.go#OnFile and history terminal rendering of sender-controlled file names",
+      "subsystem": "main",
+      "attack_class": "ATTACK-CLASSES.md#Injection"
+    },
+    "surface": "peer/file.go#receiveFile and recordFile",
+    "boundary": "main.go#OnFile and history terminal rendering of sender-controlled file names",
+    "subsystem": "main",
+    "attack_class": "ATTACK-CLASSES.md#Injection",
+    "starting_paths": [
+      "peer/file.go",
+      "main.go",
+      "store/store.go"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#Injection",
+    "selected_companion_blocks": [],
+    "excluded_blocks": [
+      {
+        "block": "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Resource accumulation attack classes",
+        "reason": "This unit examines remote filename interpretation in terminal output, not resource growth."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Resource and file handling",
+        "reason": "Filesystem path confinement is already covered; this unit follows the accepted safe name into display/history output."
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 8,
+    "status": "candidate",
+    "agent_id": "hunter_terminal_filename",
+    "reviewed_paths": [
+      "mailbox/client.go",
+      "main.go",
+      "peer/connect.go",
+      "peer/dht.go",
+      "peer/file.go",
+      "peer/group.go",
+      "peer/peer.go",
+      "peer/protocol_chat.go",
+      "store/store.go"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter_terminal_filename",
+        "reviewed_paths": [
+          "peer/file.go",
+          "main.go",
+          "peer/peer.go",
+          "store/store.go"
+        ],
+        "invariant": "A sender-controlled filename accepted for storage must be safe both as a filesystem name and when rendered in immediate and history terminal output.",
+        "method": "source",
+        "result": "receiveFile verifies the offer signature against authenticated sender/local recipient, then requires allowlist permission and saved-contact membership. The signed Name reaches safeFileName, which selects a basename, removes Unicode control characters, slash, and colon, trims ASCII dots/spaces, and truncates to 100 UTF-8 bytes while preserving a limited extension. It does not explicitly remove Unicode format characters; unicode.IsControl covers Cc, not Cf. The accepted name is joined to the download directory and printed as a full path by OnFile; recordFile stores it in history and history prints directly. The fixed format string prevents format-string interpretation and the filename filter removes ASCII ESC, so source does not establish ANSI control-sequence execution. Terminal rendering of retained bidi/zero-width format characters is unverified.",
+        "artifact": null
+      },
+      {
+        "agent_id": "verify_terminal_output",
+        "reviewed_paths": [
+          "peer/protocol_chat.go",
+          "main.go",
+          "peer/group.go",
+          "peer/file.go",
+          "mailbox/client.go",
+          "peer/dht.go",
+          "peer/connect.go",
+          "peer/peer.go",
+          "store/store.go"
+        ],
+        "invariant": "Remote values that reach CLI output should be encoded for terminal display, independently of filesystem or message validation.",
+        "method": "source",
+        "result": "Phase 3 retained needs_validation across live/history chat, group output, remote metadata/addresses, errors, and filenames. Remote message/error fields are interpolated with fixed printf formats; the format strings are safe, but the values are not terminal-escaped. safeFileName removes Cc controls but preserves Unicode Cf formatting characters. No PTY observation established a display effect.",
+        "artifact": null
+      },
+      {
+        "agent_id": "critic_wave2",
+        "reviewed_paths": [
+          "peer/protocol_chat.go",
+          "peer/group.go",
+          "peer/file.go",
+          "main.go",
+          "mailbox/client.go",
+          "peer/dht.go",
+          "peer/connect.go",
+          "peer/peer.go",
+          "store/store.go"
+        ],
+        "invariant": "Final record must accurately state the current source trace, unresolved decisive blocker, safe validation plan, and stable fingerprint.",
+        "method": "source",
+        "result": "Phase 5 independent final-record verification returned verified for baltigo:terminal:remote-message-control-codes; source claims, line references, blocker, plan, and needs_validation verdict were confirmed without running target code.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [
+      "baltigo:terminal:remote-message-control-codes"
+    ],
+    "unresolved": [
+      "No isolated PTY check established whether the supported terminal interprets ANSI controls or renders retained Unicode format characters deceptively; required OS-enforced sandbox and artifact-promotion controls are unavailable."
+    ],
+    "hardening_notes": [
+      "Filesystem confinement remains source-visible, but a filesystem-safe filename is not necessarily safe to display; encode Unicode format characters in terminal output."
+    ],
+    "candidate_decisions": [
+      {
+        "fingerprint": "baltigo:terminal:remote-message-control-codes",
+        "decision": "needs_validation",
+        "verifier": "verify_terminal_output",
+        "summary": "Phase 3 retained needs_validation across live/history chat, group output, remote metadata/addresses, errors, and filenames. Remote message/error fields are interpolated with fixed printf formats; the format strings are safe, but the values are not terminal-escaped. safeFileName removes Cc controls but preserves Unicode Cf formatting characters. No PTY observation established a display effect.",
+        "final_record_verification": {
+          "decision": "verified",
+          "verifier": "critic_wave2"
+        }
+      }
+    ]
+  },
+  {
+    "coverage_id": "peer%2Ffile.go%23transferFile%20and%20mailbox%2Fclient.go%23call::main.go%23CLI%20output%20of%20remote%20refusal%20and%20mailbox%20error%20strings::main::ATTACK-CLASSES.md%23Injection",
+    "canonical_refs": {
+      "surface": "peer/file.go#transferFile and mailbox/client.go#call",
+      "boundary": "main.go#CLI output of remote refusal and mailbox error strings",
+      "subsystem": "main",
+      "attack_class": "ATTACK-CLASSES.md#Injection"
+    },
+    "surface": "peer/file.go#transferFile and mailbox/client.go#call",
+    "boundary": "main.go#CLI output of remote refusal and mailbox error strings",
+    "subsystem": "main",
+    "attack_class": "ATTACK-CLASSES.md#Injection",
+    "starting_paths": [
+      "peer/file.go",
+      "mailbox/client.go",
+      "main.go"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#Injection",
+    "selected_companion_blocks": [
+      "PROTOCOLS-RPC-AND-MESSAGING.md#Core discipline",
+      "PROTOCOLS-RPC-AND-MESSAGING.md#RPC identity and authorization attack classes",
+      "PROTOCOLS-RPC-AND-MESSAGING.md#Universal moves",
+      "PROTOCOLS-RPC-AND-MESSAGING.md#Validation rules"
+    ],
+    "excluded_blocks": [
+      {
+        "block": "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Resource accumulation attack classes",
+        "reason": "This unit checks terminal interpretation of remote error strings, not resource accumulation."
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 5,
+    "status": "candidate",
+    "agent_id": "hunter_terminal_errors",
+    "reviewed_paths": [
+      "mailbox/client.go",
+      "main.go",
+      "peer/connect.go",
+      "peer/dht.go",
+      "peer/file.go",
+      "peer/group.go",
+      "peer/peer.go",
+      "peer/protocol_chat.go",
+      "store/store.go"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter_terminal_errors",
+        "reviewed_paths": [
+          "peer/file.go",
+          "mailbox/client.go",
+          "peer/protocol_chat.go",
+          "peer/peer.go",
+          "main.go"
+        ],
+        "invariant": "Remote error strings must be escaped or otherwise made safe before CLI terminal output.",
+        "method": "source",
+        "result": "File transfer decodes a remote fileReply and includes reply.Reason directly in an error; handleSendFile prints that error. Mailbox call decodes Response.Error into an error propagated to handleSync, which prints it. Wire limits constrain response size, but neither path escapes terminal control characters. The expected file peer or configured relay supplies the response. Terminal behavior was not tested because sandbox controls are unavailable.",
+        "artifact": null
+      },
+      {
+        "agent_id": "verify_terminal_output",
+        "reviewed_paths": [
+          "peer/protocol_chat.go",
+          "main.go",
+          "peer/group.go",
+          "peer/file.go",
+          "mailbox/client.go",
+          "peer/dht.go",
+          "peer/connect.go",
+          "peer/peer.go",
+          "store/store.go"
+        ],
+        "invariant": "Remote values that reach CLI output should be encoded for terminal display, independently of filesystem or message validation.",
+        "method": "source",
+        "result": "Phase 3 retained needs_validation across live/history chat, group output, remote metadata/addresses, errors, and filenames. Remote message/error fields are interpolated with fixed printf formats; the format strings are safe, but the values are not terminal-escaped. safeFileName removes Cc controls but preserves Unicode Cf formatting characters. No PTY observation established a display effect.",
+        "artifact": null
+      },
+      {
+        "agent_id": "critic_wave2",
+        "reviewed_paths": [
+          "peer/protocol_chat.go",
+          "peer/group.go",
+          "peer/file.go",
+          "main.go",
+          "mailbox/client.go",
+          "peer/dht.go",
+          "peer/connect.go",
+          "peer/peer.go",
+          "store/store.go"
+        ],
+        "invariant": "Final record must accurately state the current source trace, unresolved decisive blocker, safe validation plan, and stable fingerprint.",
+        "method": "source",
+        "result": "Phase 5 independent final-record verification returned verified for baltigo:terminal:remote-message-control-codes; source claims, line references, blocker, plan, and needs_validation verdict were confirmed without running target code.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [
+      "baltigo:terminal:remote-message-control-codes"
+    ],
+    "unresolved": [
+      "No isolated PTY check established whether the supported terminal interprets ANSI controls or renders retained Unicode format characters deceptively; required OS-enforced sandbox and artifact-promotion controls are unavailable."
+    ],
+    "hardening_notes": [
+      "Apply a shared terminal-safe formatter to remote-derived messages, protocol metadata, addresses, and error strings."
+    ],
+    "candidate_decisions": [
+      {
+        "fingerprint": "baltigo:terminal:remote-message-control-codes",
+        "decision": "needs_validation",
+        "verifier": "verify_terminal_output",
+        "summary": "Phase 3 retained needs_validation across live/history chat, group output, remote metadata/addresses, errors, and filenames. Remote message/error fields are interpolated with fixed printf formats; the format strings are safe, but the values are not terminal-escaped. safeFileName removes Cc controls but preserves Unicode Cf formatting characters. No PTY observation established a display effect.",
+        "final_record_verification": {
+          "decision": "verified",
+          "verifier": "critic_wave2"
+        }
+      }
+    ]
+  },
+  {
+    "coverage_id": "peer%2Fgroup.go%23GossipSub%20messages::peer%2Fgroup.go%23deriveGroup%20and%20group.open::peer::ATTACK-CLASSES.md%23Cryptography%20and%20secrets",
+    "canonical_refs": {
+      "surface": "peer/group.go#GossipSub messages",
+      "boundary": "peer/group.go#deriveGroup and group.open",
+      "subsystem": "peer",
+      "attack_class": "ATTACK-CLASSES.md#Cryptography and secrets"
+    },
+    "surface": "peer/group.go#GossipSub messages",
+    "boundary": "peer/group.go#deriveGroup and group.open",
+    "subsystem": "peer",
+    "attack_class": "ATTACK-CLASSES.md#Cryptography and secrets",
+    "starting_paths": [
+      "peer/group.go",
+      "peer/peer.go",
+      "config/config.go"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#Cryptography and secrets",
+    "selected_companion_blocks": [],
+    "excluded_blocks": [],
+    "prior_status": "none",
+    "attempts": [
+      {
+        "wave": 1,
+        "status": "covered",
+        "agent_id": "hunter_files",
+        "reviewed_paths": [
+          "peer/group.go",
+          "peer/group_test.go",
+          "peer/peer.go",
+          "store/store.go",
+          "go.mod"
+        ],
+        "local_checks": [
+          {
+            "agent_id": "hunter_files",
+            "reviewed_paths": [
+              "peer/group.go",
+              "peer/group_test.go",
+              "peer/peer.go",
+              "store/store.go",
+              "go.mod"
+            ],
+            "invariant": "Verify the assigned file/group trust boundary and its controlling limits.",
+            "method": "source",
+            "result": "See the hunter source review recorded for this unit.",
+            "artifact": null
+          }
+        ],
+        "result_fingerprints": [],
+        "unresolved": [],
+        "reassignment_reason": "The distinct final-clean critic found this earlier covered unit was represented in the ledger only by a generic summary pointer, not a path-specific invariant/result. A fresh check is required before closing it."
+      }
+    ],
+    "wave": 7,
+    "status": "covered",
+    "agent_id": "hunter_group_recheck",
+    "reviewed_paths": [
+      "peer/group.go",
+      "peer/group_test.go",
+      "peer/peer.go",
+      "access/access.go",
+      "store/store.go",
+      "go.mod",
+      "main.go"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter_group_recheck",
+        "reviewed_paths": [
+          "peer/group.go",
+          "peer/group_test.go",
+          "peer/peer.go",
+          "access/access.go",
+          "store/store.go",
+          "go.mod",
+          "main.go"
+        ],
+        "invariant": "Group messages must be confidential, bound to their topic, and delivered only after the sender and payload pass applicable checks.",
+        "method": "source",
+        "result": "deriveGroup uses Argon2id with a group-specific salt, then HKDF with a distinct info string for the topic; message keys use XChaCha20-Poly1305. seal uses a fresh crypto/rand nonce and binds ciphertext to the topic as associated data; open checks minimum length, authenticates the associated data, and decodes only after successful authentication. Inbound handling requires allowlist membership, successful decryption, supported version, nonempty text, in-range timestamp, and fresh nonce before storage/callback. The pinned GossipSub package defaults to StrictSign; Baltigo does not override signing/verification, and author comes from verified message. Empty/short secrets are warned about and CLI offers random generation. Tests cover wrong secrets, malformed ciphertext, stale messages, allowlist rejection, derivation separation and known-answer result; tests not run due sandbox limits. No crypto/authorship defect found.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [],
+    "unresolved": [],
+    "hardening_notes": [
+      "Empty or short group secrets allow guessing or reading by peers who know the group name; CLI warns and provides a generated-secret command."
+    ]
+  },
+  {
+    "coverage_id": "peer%2Fgroup.go%23GossipSub%20messages::peer%2Fgroup.go%23group.firstSight::peer::PROTOCOLS-RPC-AND-MESSAGING.md%23Replay%2C%20ordering%2C%20and%20transaction%20attack%20classes",
+    "canonical_refs": {
+      "surface": "peer/group.go#GossipSub messages",
+      "boundary": "peer/group.go#group.firstSight",
+      "subsystem": "peer",
+      "attack_class": "PROTOCOLS-RPC-AND-MESSAGING.md#Replay, ordering, and transaction attack classes"
+    },
+    "surface": "peer/group.go#GossipSub messages",
+    "boundary": "peer/group.go#group.firstSight",
+    "subsystem": "peer",
+    "attack_class": "PROTOCOLS-RPC-AND-MESSAGING.md#Replay, ordering, and transaction attack classes",
+    "starting_paths": [
+      "peer/group.go",
+      "peer/peer.go",
+      "store/store.go"
+    ],
+    "ordinary_attack_class_block": null,
+    "selected_companion_blocks": [
+      "PROTOCOLS-RPC-AND-MESSAGING.md#Core discipline",
+      "PROTOCOLS-RPC-AND-MESSAGING.md#Replay, ordering, and transaction attack classes",
+      "PROTOCOLS-RPC-AND-MESSAGING.md#Universal moves",
+      "PROTOCOLS-RPC-AND-MESSAGING.md#Validation rules"
+    ],
+    "excluded_blocks": [],
+    "prior_status": "none",
+    "attempts": [
+      {
+        "wave": 1,
+        "status": "covered",
+        "agent_id": "hunter_files",
+        "reviewed_paths": [
+          "peer/group.go",
+          "peer/group_test.go"
+        ],
+        "local_checks": [
+          {
+            "agent_id": "hunter_files",
+            "reviewed_paths": [
+              "peer/group.go",
+              "peer/group_test.go"
+            ],
+            "invariant": "Verify the assigned file/group trust boundary and its controlling limits.",
+            "method": "source",
+            "result": "See the hunter source review recorded for this unit.",
+            "artifact": null
+          }
+        ],
+        "result_fingerprints": [],
+        "unresolved": [],
+        "reassignment_reason": "The distinct final-clean critic found this earlier covered unit was represented in the ledger only by a generic summary pointer, not a path-specific invariant/result. A fresh check is required before closing it."
+      }
+    ],
+    "wave": 7,
+    "status": "covered",
+    "agent_id": "hunter_group_recheck",
+    "reviewed_paths": [
+      "peer/group.go",
+      "peer/group_test.go",
+      "peer/peer.go",
+      "access/access.go",
+      "go.mod"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter_group_recheck",
+        "reviewed_paths": [
+          "peer/group.go",
+          "peer/group_test.go",
+          "peer/peer.go",
+          "access/access.go",
+          "go.mod"
+        ],
+        "invariant": "Replayed group ciphertexts, stale payloads, and messages from unauthorized authors must not be delivered or persisted again.",
+        "method": "source",
+        "result": "GossipSub signature verification is enabled by the pinned package’s default StrictSign policy, and handler uses the authenticated author ID. The group handler rejects authors outside the configured allowlist, AEAD failures, unsupported or empty payloads, timestamps outside five minutes, and ciphertext nonces already accepted by firstSight before persistence/callback. Tests cover malformed ciphertext, stale timestamps, duplicate ciphertext, and non-allowlisted author. Leaving a group cancels its subscription and removes group state. Nonce-cache growth/sweep is handled by a separate resource unit. No replay correctness defect found; tests not run because sandbox controls unavailable.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [],
+    "unresolved": [],
+    "hardening_notes": []
+  },
+  {
+    "coverage_id": "peer%2Fgroup.go%23handleGroupMessage::peer%2Fgroup.go%23group.firstSight%20nonce%20cache::peer::RESOURCE-EXHAUSTION-AND-AVAILABILITY.md%23Resource%20accumulation%20attack%20classes",
+    "canonical_refs": {
+      "surface": "peer/group.go#handleGroupMessage",
+      "boundary": "peer/group.go#group.firstSight nonce cache",
+      "subsystem": "peer",
+      "attack_class": "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Resource accumulation attack classes"
+    },
+    "surface": "peer/group.go#handleGroupMessage",
+    "boundary": "peer/group.go#group.firstSight nonce cache",
+    "subsystem": "peer",
+    "attack_class": "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Resource accumulation attack classes",
+    "starting_paths": [
+      "peer/group.go",
+      "peer/peer.go",
+      "peer/group_test.go",
+      "go.mod"
+    ],
+    "ordinary_attack_class_block": null,
+    "selected_companion_blocks": [
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Core discipline",
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Resource accumulation attack classes",
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Quota and scheduling attack classes",
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Universal moves",
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Validation rules"
+    ],
+    "excluded_blocks": [
+      {
+        "block": "ATTACK-CLASSES.md#Injection",
+        "reason": "This unit assesses accumulated in-memory or persistent resource use, not an injection sink."
+      },
+      {
+        "block": "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Computational amplification attack classes",
+        "reason": "The mapped risk is retained cardinality, not superlinear computation."
+      },
+      {
+        "block": "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Failure and recovery attack classes",
+        "reason": "The mapped path does not concern cancellation or cleanup after failed work."
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 3,
+    "status": "candidate",
+    "agent_id": "hunter_peer_resource3",
+    "reviewed_paths": [
+      "go.mod",
+      "peer/group.go",
+      "peer/group_test.go",
+      "peer/peer.go"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter_peer_resource3",
+        "reviewed_paths": [
+          "peer/group.go",
+          "peer/peer.go",
+          "peer/group_test.go",
+          "go.mod"
+        ],
+        "invariant": "A valid group message should not cause unbounded nonce-cache growth or repeated full-cache work that materially delays other message processing.",
+        "method": "source",
+        "result": "The handler checks allowlist membership, decryption, payload validity, and timestamp, then passes the ciphertext nonce to firstSight. The map has no cardinality cap. Once size exceeds 4096, every new nonce scans the full map and removes only entries older than 15 minutes; fresh entries remain. This makes sweep work grow with retained cardinality, but meaningful user-visible impact and effective GossipSub delivery limits were not tested because sandbox controls are unavailable. The sender must be allowed and know the group secret.",
+        "artifact": null
+      },
+      {
+        "agent_id": "verify_group_nonce",
+        "reviewed_paths": [
+          "peer/group.go",
+          "peer/peer.go",
+          "go.mod"
+        ],
+        "invariant": "Fresh authorized group nonces should not trigger repeated full-cache scans that materially delay message handling.",
+        "method": "source",
+        "result": "Phase 3 retained needs_validation. Once the nonce map exceeds 4,096 entries, each fresh valid nonce scans the map and removes only entries older than 15 minutes; runGroup consumes messages sequentially. The practical delay/availability effect is unmeasured.",
+        "artifact": null
+      },
+      {
+        "agent_id": "final_group_nonce",
+        "reviewed_paths": [
+          "peer/group.go",
+          "peer/peer.go"
+        ],
+        "invariant": "Final record must accurately state the current source trace, unresolved decisive blocker, safe validation plan, and stable fingerprint.",
+        "method": "source",
+        "result": "Phase 5 independent final-record verification returned verified for baltigo:group:nonce-cache-sweep-amplification; source claims, line references, blocker, plan, and needs_validation verdict were confirmed without running target code.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [
+      "baltigo:group:nonce-cache-sweep-amplification"
+    ],
+    "unresolved": [
+      "The source establishes repeated scans, but the effect on group-message processing is unmeasured; target execution is blocked by missing OS-enforced sandbox controls."
+    ],
+    "hardening_notes": [
+      "Replace the per-message full-map sweep with amortized cleanup and a strict cache bound, or another design that prevents repeated full scans of fresh entries."
+    ],
+    "candidate_decisions": [
+      {
+        "fingerprint": "baltigo:group:nonce-cache-sweep-amplification",
+        "decision": "needs_validation",
+        "verifier": "verify_group_nonce",
+        "summary": "Phase 3 retained needs_validation. Once the nonce map exceeds 4,096 entries, each fresh valid nonce scans the map and removes only entries older than 15 minutes; runGroup consumes messages sequentially. The practical delay/availability effect is unmeasured.",
+        "final_record_verification": {
+          "decision": "verified",
+          "verifier": "final_group_nonce"
+        }
+      }
+    ]
+  },
+  {
+    "coverage_id": "peer%2Fgroup.go%23handleGroupMessage::store%2Fstore.go%23Store.AppendGroupMessage::peer::RESOURCE-EXHAUSTION-AND-AVAILABILITY.md%23Resource%20accumulation%20attack%20classes",
+    "canonical_refs": {
+      "surface": "peer/group.go#handleGroupMessage",
+      "boundary": "store/store.go#Store.AppendGroupMessage",
+      "subsystem": "peer",
+      "attack_class": "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Resource accumulation attack classes"
+    },
+    "surface": "peer/group.go#handleGroupMessage",
+    "boundary": "store/store.go#Store.AppendGroupMessage",
+    "subsystem": "peer",
+    "attack_class": "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Resource accumulation attack classes",
+    "starting_paths": [
+      "peer/group.go",
+      "store/store.go",
+      "peer/peer.go"
+    ],
+    "ordinary_attack_class_block": null,
+    "selected_companion_blocks": [
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Core discipline",
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Resource accumulation attack classes",
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Universal moves",
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Validation rules"
+    ],
+    "excluded_blocks": [],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 2,
+    "status": "candidate",
+    "agent_id": "hunter_group_store",
+    "reviewed_paths": [
+      "access/access.go",
+      "peer/group.go",
+      "peer/group_test.go",
+      "peer/peer.go",
+      "peer/protocol_chat.go",
+      "store/store.go"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter_group_store",
+        "reviewed_paths": [
+          "peer/group.go",
+          "peer/peer.go",
+          "peer/protocol_chat.go",
+          "store/store.go",
+          "access/access.go",
+          "peer/group_test.go"
+        ],
+        "invariant": "A remote group member should not be able to grow another participant’s persistent message store without an aggregate bound or retention policy.",
+        "method": "source",
+        "result": "An inbound group message is checked against the peer allowlist, decrypted, timestamp-checked, and replay-checked, then appended to persistent group history. Each append allocates a new sequence key and stores a sealed entry; history reads have a limit parameter, but append and storage impose no count, byte, or retention limit. Inbound message size is bounded by GossipSub’s configured maximum. The sender must be allowed by the recipient and know the group secret; an empty allowlist permits any peer. Runtime validation was not performed because the required sandbox controls are unavailable.",
+        "artifact": null
+      },
+      {
+        "agent_id": "verify_history_storage",
+        "reviewed_paths": [
+          "peer/protocol_chat.go",
+          "peer/peer.go",
+          "peer/group.go",
+          "store/store.go",
+          "access/access.go"
+        ],
+        "invariant": "Accepted chat history and deduplication state should have an intentional, bounded retention policy appropriate to PEER_DB capacity.",
+        "method": "source",
+        "result": "Phase 3 retained needs_validation across direct history, group history, and seen-message state. Direct and group messages use appendEntry, which allocates a sequence and writes encrypted records without a count/byte cap or pruning; history read limits do not delete records. MarkSeen adds distinct keys; pruneSeen runs on Store open, not each append. Storage impact depends on PEER_DB capacity and intended retention policy.",
+        "artifact": null
+      },
+      {
+        "agent_id": "final_history_storage",
+        "reviewed_paths": [
+          "peer/protocol_chat.go",
+          "peer/peer.go",
+          "peer/group.go",
+          "store/store.go"
+        ],
+        "invariant": "Final record must accurately state the current source trace, unresolved decisive blocker, safe validation plan, and stable fingerprint.",
+        "method": "source",
+        "result": "Phase 5 independent final-record verification returned verified for baltigo:group-history:unbounded-persistent-growth; source claims, line references, blocker, plan, and needs_validation verdict were confirmed without running target code.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [
+      "baltigo:group-history:unbounded-persistent-growth"
+    ],
+    "unresolved": [
+      "PEER_DB capacity and intended history-retention policy are not defined in the repository, so source alone cannot establish resource exhaustion.",
+      "No bounded fixture was run because required OS-enforced sandbox controls are unavailable."
+    ],
+    "hardening_notes": [
+      "Consider a per-group or per-database retention/size limit, or an explicit owner-configured quota."
+    ],
+    "candidate_decisions": [
+      {
+        "fingerprint": "baltigo:group-history:unbounded-persistent-growth",
+        "decision": "needs_validation",
+        "verifier": "verify_history_storage",
+        "summary": "Phase 3 retained needs_validation across direct history, group history, and seen-message state. Direct and group messages use appendEntry, which allocates a sequence and writes encrypted records without a count/byte cap or pruning; history read limits do not delete records. MarkSeen adds distinct keys; pruneSeen runs on Store open, not each append. Storage impact depends on PEER_DB capacity and intended retention policy.",
+        "final_record_verification": {
+          "decision": "verified",
+          "verifier": "final_history_storage"
+        }
+      }
+    ]
+  },
+  {
+    "coverage_id": "peer%2Fprotocol_chat.go%23ChatHandler::peer%2Fpeer.go%23PeerInfo.record%20to%20store%2Fstore.go%23Store.AppendMessage::peer::RESOURCE-EXHAUSTION-AND-AVAILABILITY.md%23Resource%20accumulation%20attack%20classes",
+    "canonical_refs": {
+      "surface": "peer/protocol_chat.go#ChatHandler",
+      "boundary": "peer/peer.go#PeerInfo.record to store/store.go#Store.AppendMessage",
+      "subsystem": "peer",
+      "attack_class": "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Resource accumulation attack classes"
+    },
+    "surface": "peer/protocol_chat.go#ChatHandler",
+    "boundary": "peer/peer.go#PeerInfo.record to store/store.go#Store.AppendMessage",
+    "subsystem": "peer",
+    "attack_class": "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Resource accumulation attack classes",
+    "starting_paths": [
+      "peer/protocol_chat.go",
+      "peer/peer.go",
+      "store/store.go",
+      "access/access.go"
+    ],
+    "ordinary_attack_class_block": null,
+    "selected_companion_blocks": [
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Core discipline",
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Resource accumulation attack classes",
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Quota and scheduling attack classes",
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Universal moves",
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Validation rules"
+    ],
+    "excluded_blocks": [
+      {
+        "block": "ATTACK-CLASSES.md#Injection",
+        "reason": "This unit assesses accumulated in-memory or persistent resource use, not an injection sink."
+      },
+      {
+        "block": "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Computational amplification attack classes",
+        "reason": "The mapped risk is retained cardinality, not superlinear computation."
+      },
+      {
+        "block": "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Failure and recovery attack classes",
+        "reason": "The mapped path does not concern cancellation or cleanup after failed work."
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 3,
+    "status": "candidate",
+    "agent_id": "hunter_peer_resource3",
+    "reviewed_paths": [
+      "access/access.go",
+      "peer/group.go",
+      "peer/message.go",
+      "peer/peer.go",
+      "peer/protocol_chat.go",
+      "store/store.go"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter_peer_resource3",
+        "reviewed_paths": [
+          "peer/protocol_chat.go",
+          "peer/message.go",
+          "peer/peer.go",
+          "access/access.go",
+          "store/store.go"
+        ],
+        "invariant": "Accepted remote messages must not grow a recipient’s persistent history without an aggregate retention or storage bound.",
+        "method": "source",
+        "result": "A live message is limited to a 64 KiB frame and 10-second read deadline, then checked against authenticated sender, recipient, timestamp, signature, and replay state. The connection gater enforces PEER_ALLOWLIST for inbound peers; an empty list permits all. A valid new sequence reaches Store.AppendMessage and appendEntry, which allocates a sequence and writes a sealed record without a count, size, or retention limit. History limits reads only, and contact removal keeps history. Group history uses the same appendEntry sink, so this is the same persistence root cause as the linked group-history candidate. Execution was blocked by missing sandbox controls.",
+        "artifact": null
+      },
+      {
+        "agent_id": "verify_history_storage",
+        "reviewed_paths": [
+          "peer/protocol_chat.go",
+          "peer/peer.go",
+          "peer/group.go",
+          "store/store.go",
+          "access/access.go"
+        ],
+        "invariant": "Accepted chat history and deduplication state should have an intentional, bounded retention policy appropriate to PEER_DB capacity.",
+        "method": "source",
+        "result": "Phase 3 retained needs_validation across direct history, group history, and seen-message state. Direct and group messages use appendEntry, which allocates a sequence and writes encrypted records without a count/byte cap or pruning; history read limits do not delete records. MarkSeen adds distinct keys; pruneSeen runs on Store open, not each append. Storage impact depends on PEER_DB capacity and intended retention policy.",
+        "artifact": null
+      },
+      {
+        "agent_id": "final_history_storage",
+        "reviewed_paths": [
+          "peer/protocol_chat.go",
+          "peer/peer.go",
+          "peer/group.go",
+          "store/store.go"
+        ],
+        "invariant": "Final record must accurately state the current source trace, unresolved decisive blocker, safe validation plan, and stable fingerprint.",
+        "method": "source",
+        "result": "Phase 5 independent final-record verification returned verified for baltigo:group-history:unbounded-persistent-growth; source claims, line references, blocker, plan, and needs_validation verdict were confirmed without running target code.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [
+      "baltigo:group-history:unbounded-persistent-growth"
+    ],
+    "unresolved": [
+      "PEER_DB capacity and intended history-retention policy are not defined in the repository, so source alone cannot establish resource exhaustion.",
+      "No bounded fixture was run because required OS-enforced sandbox controls are unavailable."
+    ],
+    "hardening_notes": [
+      "Apply any history retention or storage quota consistently to direct and group messages."
+    ],
+    "candidate_decisions": [
+      {
+        "fingerprint": "baltigo:group-history:unbounded-persistent-growth",
+        "decision": "needs_validation",
+        "verifier": "verify_history_storage",
+        "summary": "Phase 3 retained needs_validation across direct history, group history, and seen-message state. Direct and group messages use appendEntry, which allocates a sequence and writes encrypted records without a count/byte cap or pruning; history read limits do not delete records. MarkSeen adds distinct keys; pruneSeen runs on Store open, not each append. Storage impact depends on PEER_DB capacity and intended retention policy.",
+        "final_record_verification": {
+          "decision": "verified",
+          "verifier": "final_history_storage"
+        }
+      }
+    ]
+  },
+  {
+    "coverage_id": "peer%2Fprotocol_chat.go%23ChatHandler::store%2Fstore.go%23Store.MarkSeen%20and%20pruneSeen::peer::RESOURCE-EXHAUSTION-AND-AVAILABILITY.md%23Resource%20accumulation%20attack%20classes",
+    "canonical_refs": {
+      "surface": "peer/protocol_chat.go#ChatHandler",
+      "boundary": "store/store.go#Store.MarkSeen and pruneSeen",
+      "subsystem": "peer",
+      "attack_class": "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Resource accumulation attack classes"
+    },
+    "surface": "peer/protocol_chat.go#ChatHandler",
+    "boundary": "store/store.go#Store.MarkSeen and pruneSeen",
+    "subsystem": "peer",
+    "attack_class": "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Resource accumulation attack classes",
+    "starting_paths": [
+      "peer/protocol_chat.go",
+      "peer/peer.go",
+      "store/store.go"
+    ],
+    "ordinary_attack_class_block": null,
+    "selected_companion_blocks": [
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Core discipline",
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Resource accumulation attack classes",
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Quota and scheduling attack classes",
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Universal moves",
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Validation rules"
+    ],
+    "excluded_blocks": [
+      {
+        "block": "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Computational amplification attack classes",
+        "reason": "The mapped concern is persistent record accumulation, not superlinear CPU."
+      },
+      {
+        "block": "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Failure and recovery attack classes",
+        "reason": "The mapped concern is pruning lifecycle, not work continuing after cancellation."
+      },
+      {
+        "block": "ATTACK-CLASSES.md#Injection",
+        "reason": "The mapped boundary concerns retained database records, not interpretation at a sink."
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 4,
+    "status": "candidate",
+    "agent_id": "hunter_seen_store",
+    "reviewed_paths": [
+      "access/access.go",
+      "peer/group.go",
+      "peer/peer.go",
+      "peer/protocol_chat.go",
+      "store/store.go"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter_seen_store",
+        "reviewed_paths": [
+          "peer/protocol_chat.go",
+          "peer/peer.go",
+          "store/store.go",
+          "access/access.go"
+        ],
+        "invariant": "Accepted messages should not accumulate unbounded persistent deduplication records beyond useful retention.",
+        "method": "source",
+        "result": "After verification and replay checks, ChatHandler calls Store.MarkSeen. Each unique sender/sequence pair is persisted in the seen bucket. The 30-day prune function runs only when Store.Open executes, so expired entries remain while the process runs. The same accepted message also enters the separate message-history bucket; this appears to be an additional portion of the existing persistent-history growth issue, not a distinct impact. The practical storage result depends on deployment capacity. Execution was blocked by missing sandbox controls.",
+        "artifact": null
+      },
+      {
+        "agent_id": "verify_history_storage",
+        "reviewed_paths": [
+          "peer/protocol_chat.go",
+          "peer/peer.go",
+          "peer/group.go",
+          "store/store.go",
+          "access/access.go"
+        ],
+        "invariant": "Accepted chat history and deduplication state should have an intentional, bounded retention policy appropriate to PEER_DB capacity.",
+        "method": "source",
+        "result": "Phase 3 retained needs_validation across direct history, group history, and seen-message state. Direct and group messages use appendEntry, which allocates a sequence and writes encrypted records without a count/byte cap or pruning; history read limits do not delete records. MarkSeen adds distinct keys; pruneSeen runs on Store open, not each append. Storage impact depends on PEER_DB capacity and intended retention policy.",
+        "artifact": null
+      },
+      {
+        "agent_id": "final_history_storage",
+        "reviewed_paths": [
+          "peer/protocol_chat.go",
+          "peer/peer.go",
+          "peer/group.go",
+          "store/store.go"
+        ],
+        "invariant": "Final record must accurately state the current source trace, unresolved decisive blocker, safe validation plan, and stable fingerprint.",
+        "method": "source",
+        "result": "Phase 5 independent final-record verification returned verified for baltigo:group-history:unbounded-persistent-growth; source claims, line references, blocker, plan, and needs_validation verdict were confirmed without running target code.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [
+      "baltigo:group-history:unbounded-persistent-growth"
+    ],
+    "unresolved": [
+      "PEER_DB capacity and intended history-retention policy are not defined in the repository, so source alone cannot establish resource exhaustion.",
+      "No bounded fixture was run because required OS-enforced sandbox controls are unavailable."
+    ],
+    "hardening_notes": [
+      "Run seen-record pruning periodically or on insertion if 30-day retention is intended during a long-lived process; evaluate alongside message-history retention."
+    ],
+    "candidate_decisions": [
+      {
+        "fingerprint": "baltigo:group-history:unbounded-persistent-growth",
+        "decision": "needs_validation",
+        "verifier": "verify_history_storage",
+        "summary": "Phase 3 retained needs_validation across direct history, group history, and seen-message state. Direct and group messages use appendEntry, which allocates a sequence and writes encrypted records without a count/byte cap or pruning; history read limits do not delete records. MarkSeen adds distinct keys; pruneSeen runs on Store open, not each append. Storage impact depends on PEER_DB capacity and intended retention policy.",
+        "final_record_verification": {
+          "decision": "verified",
+          "verifier": "final_history_storage"
+        }
+      }
+    ]
+  },
+  {
+    "coverage_id": "peer%2Fprotocol_chat.go%23ChatProtocol::peer%2Fmessage.go%23replayGuard.accept::peer::PROTOCOLS-RPC-AND-MESSAGING.md%23Replay%2C%20ordering%2C%20and%20transaction%20attack%20classes",
+    "canonical_refs": {
+      "surface": "peer/protocol_chat.go#ChatProtocol",
+      "boundary": "peer/message.go#replayGuard.accept",
+      "subsystem": "peer",
+      "attack_class": "PROTOCOLS-RPC-AND-MESSAGING.md#Replay, ordering, and transaction attack classes"
+    },
+    "surface": "peer/protocol_chat.go#ChatProtocol",
+    "boundary": "peer/message.go#replayGuard.accept",
+    "subsystem": "peer",
+    "attack_class": "PROTOCOLS-RPC-AND-MESSAGING.md#Replay, ordering, and transaction attack classes",
+    "starting_paths": [
+      "peer/protocol_chat.go",
+      "peer/message.go",
+      "store/store.go"
+    ],
+    "ordinary_attack_class_block": null,
+    "selected_companion_blocks": [
+      "PROTOCOLS-RPC-AND-MESSAGING.md#Core discipline",
+      "PROTOCOLS-RPC-AND-MESSAGING.md#Replay, ordering, and transaction attack classes",
+      "PROTOCOLS-RPC-AND-MESSAGING.md#Universal moves",
+      "PROTOCOLS-RPC-AND-MESSAGING.md#Validation rules"
+    ],
+    "excluded_blocks": [],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 1,
+    "status": "candidate",
+    "agent_id": "hunter_chat",
+    "reviewed_paths": [
+      "access/access.go",
+      "peer/message.go",
+      "peer/peer.go",
+      "peer/protocol_chat.go"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter_chat",
+        "reviewed_paths": [
+          "peer/protocol_chat.go",
+          "peer/message.go",
+          "access/access.go",
+          "peer/peer.go"
+        ],
+        "invariant": "Verify the assigned peer-message, replay, receipt, or output security invariant.",
+        "method": "source",
+        "result": "See the hunter source review recorded for this unit.",
+        "artifact": null
+      },
+      {
+        "agent_id": "verify_replay_map",
+        "reviewed_paths": [
+          "peer/protocol_chat.go",
+          "peer/message.go",
+          "access/access.go",
+          "peer/peer.go"
+        ],
+        "invariant": "Replay-state expiration should remove inactive sender identities as well as expired message sequence values.",
+        "method": "source",
+        "result": "Phase 3 retained needs_validation. An accepted message creates an outer map entry for its authenticated peer ID; cleanup only removes expired sequence entries in that peer’s inner map. The outer key remains for process lifetime. Practical inbound reachability and memory impact depend on allowlist, topology, and limits.",
+        "artifact": null
+      },
+      {
+        "agent_id": "critic_finalclean8",
+        "reviewed_paths": [
+          "peer/protocol_chat.go",
+          "peer/message.go",
+          "access/access.go"
+        ],
+        "invariant": "Final record must accurately state the current source trace, unresolved decisive blocker, safe validation plan, and stable fingerprint.",
+        "method": "source",
+        "result": "Phase 5 independent final-record verification returned verified for baltigo:peer:replay-guard-retains-inactive-senders; source claims, line references, blocker, plan, and needs_validation verdict were confirmed without running target code.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [
+      "baltigo:peer:replay-guard-retains-inactive-senders"
+    ],
+    "unresolved": [
+      "The source establishes outer-map retention, but its memory impact and practical reachability were not measured. Deployment PEER_ALLOWLIST, inbound connectivity, and process resource limits are unknown; target execution is blocked by missing sandbox controls."
+    ],
+    "candidate_decisions": [
+      {
+        "fingerprint": "baltigo:peer:replay-guard-retains-inactive-senders",
+        "decision": "needs_validation",
+        "verifier": "verify_replay_map",
+        "summary": "Phase 3 retained needs_validation. An accepted message creates an outer map entry for its authenticated peer ID; cleanup only removes expired sequence entries in that peer’s inner map. The outer key remains for process lifetime. Practical inbound reachability and memory impact depend on allowlist, topology, and limits.",
+        "final_record_verification": {
+          "decision": "verified",
+          "verifier": "critic_finalclean8"
+        }
+      }
+    ]
+  },
+  {
+    "coverage_id": "peer%2Fprotocol_chat.go%23ChatProtocol::peer%2Fmessage.go%23replayGuard.seen::peer::RESOURCE-EXHAUSTION-AND-AVAILABILITY.md%23Resource%20accumulation%20attack%20classes",
+    "canonical_refs": {
+      "surface": "peer/protocol_chat.go#ChatProtocol",
+      "boundary": "peer/message.go#replayGuard.seen",
+      "subsystem": "peer",
+      "attack_class": "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Resource accumulation attack classes"
+    },
+    "surface": "peer/protocol_chat.go#ChatProtocol",
+    "boundary": "peer/message.go#replayGuard.seen",
+    "subsystem": "peer",
+    "attack_class": "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Resource accumulation attack classes",
+    "starting_paths": [
+      "peer/protocol_chat.go",
+      "peer/message.go",
+      "peer/group.go",
+      "store/store.go"
+    ],
+    "ordinary_attack_class_block": null,
+    "selected_companion_blocks": [
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Core discipline",
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Resource accumulation attack classes",
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Universal moves",
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Validation rules"
+    ],
+    "excluded_blocks": [],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 1,
+    "status": "candidate",
+    "agent_id": "hunter_chat",
+    "reviewed_paths": [
+      "access/access.go",
+      "peer/message.go",
+      "peer/peer.go",
+      "peer/protocol_chat.go",
+      "store/store.go"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter_chat",
+        "reviewed_paths": [
+          "peer/protocol_chat.go",
+          "peer/message.go",
+          "access/access.go",
+          "peer/peer.go",
+          "store/store.go"
+        ],
+        "invariant": "Verify the assigned peer-message, replay, receipt, or output security invariant.",
+        "method": "source",
+        "result": "See the hunter source review recorded for this unit.",
+        "artifact": null
+      },
+      {
+        "agent_id": "verify_replay_map",
+        "reviewed_paths": [
+          "peer/protocol_chat.go",
+          "peer/message.go",
+          "access/access.go",
+          "peer/peer.go"
+        ],
+        "invariant": "Replay-state expiration should remove inactive sender identities as well as expired message sequence values.",
+        "method": "source",
+        "result": "Phase 3 retained needs_validation. An accepted message creates an outer map entry for its authenticated peer ID; cleanup only removes expired sequence entries in that peer’s inner map. The outer key remains for process lifetime. Practical inbound reachability and memory impact depend on allowlist, topology, and limits.",
+        "artifact": null
+      },
+      {
+        "agent_id": "critic_finalclean8",
+        "reviewed_paths": [
+          "peer/protocol_chat.go",
+          "peer/message.go",
+          "access/access.go"
+        ],
+        "invariant": "Final record must accurately state the current source trace, unresolved decisive blocker, safe validation plan, and stable fingerprint.",
+        "method": "source",
+        "result": "Phase 5 independent final-record verification returned verified for baltigo:peer:replay-guard-retains-inactive-senders; source claims, line references, blocker, plan, and needs_validation verdict were confirmed without running target code.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [
+      "baltigo:peer:replay-guard-retains-inactive-senders"
+    ],
+    "unresolved": [
+      "The source establishes outer-map retention, but its memory impact and practical reachability were not measured. Deployment PEER_ALLOWLIST, inbound connectivity, and process resource limits are unknown; target execution is blocked by missing sandbox controls."
+    ],
+    "hardening_notes": [
+      "Incoming message history is appended without a total retention limit; practical disk-exhaustion impact was not established."
+    ],
+    "candidate_decisions": [
+      {
+        "fingerprint": "baltigo:peer:replay-guard-retains-inactive-senders",
+        "decision": "needs_validation",
+        "verifier": "verify_replay_map",
+        "summary": "Phase 3 retained needs_validation. An accepted message creates an outer map entry for its authenticated peer ID; cleanup only removes expired sequence entries in that peer’s inner map. The outer key remains for process lifetime. Practical inbound reachability and memory impact depend on allowlist, topology, and limits.",
+        "final_record_verification": {
+          "decision": "verified",
+          "verifier": "critic_finalclean8"
+        }
+      }
+    ]
+  },
+  {
+    "coverage_id": "peer%2Fprotocol_chat.go%23ChatProtocol::peer%2Fprotocol_chat.go%23ChatHandler::peer::ATTACK-CLASSES.md%23Access%20control",
+    "canonical_refs": {
+      "surface": "peer/protocol_chat.go#ChatProtocol",
+      "boundary": "peer/protocol_chat.go#ChatHandler",
+      "subsystem": "peer",
+      "attack_class": "ATTACK-CLASSES.md#Access control"
+    },
+    "surface": "peer/protocol_chat.go#ChatProtocol",
+    "boundary": "peer/protocol_chat.go#ChatHandler",
+    "subsystem": "peer",
+    "attack_class": "ATTACK-CLASSES.md#Access control",
+    "starting_paths": [
+      "peer/protocol_chat.go",
+      "peer/message.go",
+      "peer/peer.go",
+      "access/access.go"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#Access control",
+    "selected_companion_blocks": [
+      "PROTOCOLS-RPC-AND-MESSAGING.md#Core discipline",
+      "PROTOCOLS-RPC-AND-MESSAGING.md#RPC identity and authorization attack classes",
+      "PROTOCOLS-RPC-AND-MESSAGING.md#Universal moves",
+      "PROTOCOLS-RPC-AND-MESSAGING.md#Validation rules"
+    ],
+    "excluded_blocks": [],
+    "prior_status": "none",
+    "attempts": [
+      {
+        "wave": 1,
+        "status": "covered",
+        "agent_id": "hunter_chat",
+        "reviewed_paths": [
+          "peer/protocol_chat.go",
+          "peer/message.go",
+          "peer/peer.go",
+          "access/access.go"
+        ],
+        "local_checks": [
+          {
+            "agent_id": "hunter_chat",
+            "reviewed_paths": [
+              "peer/protocol_chat.go",
+              "peer/message.go",
+              "peer/peer.go",
+              "access/access.go"
+            ],
+            "invariant": "Verify the assigned peer-message, replay, receipt, or output security invariant.",
+            "method": "source",
+            "result": "See the hunter source review recorded for this unit.",
+            "artifact": null
+          }
+        ],
+        "result_fingerprints": [],
+        "unresolved": [],
+        "reassignment_reason": "Wave-5 critic identified that outbound connections are unrestricted and ChatHandler may accept streams from non-allowlisted peers on outbound-created connections; policy intent and the concrete bidirectional stream path need a fresh review."
+      }
+    ],
+    "wave": 6,
+    "status": "covered",
+    "agent_id": "hunter_peer_allowlist",
+    "reviewed_paths": [
+      "README.md",
+      "access/access.go",
+      "access/access_test.go",
+      "config/config.go",
+      "main.go",
+      "peer/connect.go",
+      "peer/file.go",
+      "peer/group.go",
+      "peer/peer.go",
+      "peer/protocol_chat.go"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter_peer_allowlist",
+        "reviewed_paths": [
+          "peer/protocol_chat.go",
+          "peer/peer.go",
+          "peer/connect.go",
+          "access/access.go",
+          "config/config.go",
+          "README.md",
+          "access/access_test.go",
+          "peer/group.go",
+          "peer/file.go"
+        ],
+        "invariant": "A peer omitted from PEER_ALLOWLIST should not be able to deliver live chat messages unless the operator intentionally authorizes that peer.",
+        "method": "source",
+        "result": "With a nonempty allowlist, the connection gater rejects nonlisted inbound connections but accepts outbound connections. The CLI can establish such a connection with `con`; libp2p connections are bidirectional, and ChatHandler accepts a remote ChatProtocol stream after signature, sender, recipient, timestamp, and replay checks without calling p.allow.Allows. File, group, and offline-message handlers do check the allowlist. Source supports a path where a nonlisted peer, after the operator connects to it, can submit a signed live message that reaches history and callback. Policy intent and runtime behavior remain unresolved; no target code/tests were run because required sandbox controls are unavailable.",
+        "artifact": null
+      },
+      {
+        "agent_id": "verify_peer_allowlist",
+        "reviewed_paths": [
+          "main.go",
+          "peer/connect.go",
+          "access/access.go",
+          "config/config.go",
+          "README.md",
+          "peer/protocol_chat.go",
+          "peer/group.go",
+          "peer/file.go"
+        ],
+        "invariant": "PEER_ALLOWLIST should only be enforced for actions it is documented to govern; a user-initiated outbound connection is an explicit peer selection.",
+        "method": "source",
+        "result": "Phase 3 rejected this claim. Source and docs scope the list to inbound connections and offline messages; outbound dials are left to the user and live messages are bound to the authenticated remote peer and recipient, so a missing per-message list check does not establish an authorization bypass.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [],
+    "unresolved": [],
+    "candidate_decisions": [
+      {
+        "fingerprint": "baltigo:peer:live-chat-allowlist-bypass",
+        "decision": "rejected",
+        "verifier": "verify_peer_allowlist",
+        "summary": "The code and documentation do not state that the allowlist blocks live messages over user-initiated outbound connections. Outbound connections are explicitly left to the user; no violated authorization boundary is established."
+      }
+    ]
+  },
+  {
+    "coverage_id": "peer%2Fprotocol_chat.go%23SendSimple%20and%20FetchOffline::peer%2Fprotocol_chat.go%23receiveSealed%20and%20ChatHandler::peer::ATTACK-CLASSES.md%23Chained%20vulnerabilities%20and%20trust%20boundaries",
+    "canonical_refs": {
+      "surface": "peer/protocol_chat.go#SendSimple and FetchOffline",
+      "boundary": "peer/protocol_chat.go#receiveSealed and ChatHandler",
+      "subsystem": "peer",
+      "attack_class": "ATTACK-CLASSES.md#Chained vulnerabilities and trust boundaries"
+    },
+    "surface": "peer/protocol_chat.go#SendSimple and FetchOffline",
+    "boundary": "peer/protocol_chat.go#receiveSealed and ChatHandler",
+    "subsystem": "peer",
+    "attack_class": "ATTACK-CLASSES.md#Chained vulnerabilities and trust boundaries",
+    "starting_paths": [
+      "peer/protocol_chat.go",
+      "mailbox/client.go",
+      "mailbox/server.go",
+      "cryptoutils/seal.go",
+      "store/store.go"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#Chained vulnerabilities and trust boundaries",
+    "selected_companion_blocks": [
+      "PROTOCOLS-RPC-AND-MESSAGING.md#Core discipline",
+      "PROTOCOLS-RPC-AND-MESSAGING.md#Replay, ordering, and transaction attack classes",
+      "PROTOCOLS-RPC-AND-MESSAGING.md#Broker and queue isolation attack classes",
+      "PROTOCOLS-RPC-AND-MESSAGING.md#Universal moves",
+      "PROTOCOLS-RPC-AND-MESSAGING.md#Validation rules"
+    ],
+    "excluded_blocks": [],
+    "prior_status": "none",
+    "attempts": [
+      {
+        "wave": 1,
+        "status": "covered",
+        "agent_id": "hunter_chat",
+        "reviewed_paths": [
+          "peer/protocol_chat.go",
+          "peer/message.go",
+          "mailbox/client.go",
+          "mailbox/server.go",
+          "cryptoutils/seal.go",
+          "store/store.go"
+        ],
+        "local_checks": [
+          {
+            "agent_id": "hunter_chat",
+            "reviewed_paths": [
+              "peer/protocol_chat.go",
+              "peer/message.go",
+              "mailbox/client.go",
+              "mailbox/server.go",
+              "cryptoutils/seal.go",
+              "store/store.go"
+            ],
+            "invariant": "Verify the assigned peer-message, replay, receipt, or output security invariant.",
+            "method": "source",
+            "result": "See the hunter source review recorded for this unit.",
+            "artifact": null
+          }
+        ],
+        "result_fingerprints": [],
+        "unresolved": [],
+        "reassignment_reason": "The distinct final-clean critic found this earlier covered unit was represented in the ledger only by a generic summary pointer, not a path-specific invariant/result. A fresh check is required before closing it."
+      }
+    ],
+    "wave": 7,
+    "status": "covered",
+    "agent_id": "hunter_chat_paths_recheck",
+    "reviewed_paths": [
+      "peer/protocol_chat.go",
+      "peer/message.go",
+      "mailbox/client.go",
+      "mailbox/server.go",
+      "cryptoutils/seal.go",
+      "store/store.go",
+      "access/access.go"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter_chat_paths_recheck",
+        "reviewed_paths": [
+          "peer/protocol_chat.go",
+          "peer/message.go",
+          "mailbox/client.go",
+          "mailbox/server.go",
+          "cryptoutils/seal.go",
+          "store/store.go",
+          "access/access.go"
+        ],
+        "invariant": "Live and queued messages must remain bound to sender, recipient, and relay authorization across delivery, retry, and acknowledgement.",
+        "method": "source",
+        "result": "SendSimple signs a message for its selected recipient; live delivery writes ChatProtocol, while failure queues a sealed copy encrypted to that recipient key. The relay authorizes the authenticated caller and decoded recipient against its allowlist. On fetch, the recipient decrypts with its key, parses a bounded frame, verifies sender, destination, signature and timestamp, checks peer allowlist, then deduplicates with MarkSeen before recording/callback. A MarkSeen storage error leaves the item unacknowledged for retry; invalid or duplicate items are acknowledged. The live handler binds signed sender to authenticated stream peer. The separate candidate on messages over operator-initiated outbound connections is outside this unit. No impersonation, cross-mailbox access, or retry/ack scope failure found. Source only; target code/tests not run because sandbox controls unavailable.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [],
+    "unresolved": [],
+    "hardening_notes": [
+      "Message seen-state and history writes are separate: if history append fails after MarkSeen succeeds, the seen state remains. Consider making writes transactional if durable history is a required delivery guarantee."
+    ]
+  },
+  {
+    "coverage_id": "peer%2Freceipt.go%23ReceiptProtocol::peer%2Freceipt.go%23handleReceipt::peer::PROTOCOLS-RPC-AND-MESSAGING.md%23RPC%20identity%20and%20authorization%20attack%20classes",
+    "canonical_refs": {
+      "surface": "peer/receipt.go#ReceiptProtocol",
+      "boundary": "peer/receipt.go#handleReceipt",
+      "subsystem": "peer",
+      "attack_class": "PROTOCOLS-RPC-AND-MESSAGING.md#RPC identity and authorization attack classes"
+    },
+    "surface": "peer/receipt.go#ReceiptProtocol",
+    "boundary": "peer/receipt.go#handleReceipt",
+    "subsystem": "peer",
+    "attack_class": "PROTOCOLS-RPC-AND-MESSAGING.md#RPC identity and authorization attack classes",
+    "starting_paths": [
+      "peer/receipt.go",
+      "peer/message.go",
+      "store/store.go"
+    ],
+    "ordinary_attack_class_block": null,
+    "selected_companion_blocks": [
+      "PROTOCOLS-RPC-AND-MESSAGING.md#Core discipline",
+      "PROTOCOLS-RPC-AND-MESSAGING.md#RPC identity and authorization attack classes",
+      "PROTOCOLS-RPC-AND-MESSAGING.md#Universal moves",
+      "PROTOCOLS-RPC-AND-MESSAGING.md#Validation rules"
+    ],
+    "excluded_blocks": [],
+    "prior_status": "none",
+    "attempts": [
+      {
+        "wave": 1,
+        "status": "covered",
+        "agent_id": "hunter_chat",
+        "reviewed_paths": [
+          "peer/receipt.go",
+          "peer/message.go",
+          "store/store.go"
+        ],
+        "local_checks": [
+          {
+            "agent_id": "hunter_chat",
+            "reviewed_paths": [
+              "peer/receipt.go",
+              "peer/message.go",
+              "store/store.go"
+            ],
+            "invariant": "Verify the assigned peer-message, replay, receipt, or output security invariant.",
+            "method": "source",
+            "result": "See the hunter source review recorded for this unit.",
+            "artifact": null
+          }
+        ],
+        "result_fingerprints": [],
+        "unresolved": [],
+        "reassignment_reason": "The distinct final-clean critic found this earlier covered unit was represented in the ledger only by a generic summary pointer, not a path-specific invariant/result. A fresh check is required before closing it."
+      }
+    ],
+    "wave": 7,
+    "status": "covered",
+    "agent_id": "hunter_chat_paths_recheck",
+    "reviewed_paths": [
+      "peer/receipt.go",
+      "peer/message.go",
+      "peer/protocol_chat.go",
+      "mailbox/client.go",
+      "mailbox/server.go",
+      "store/store.go",
+      "access/access.go"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter_chat_paths_recheck",
+        "reviewed_paths": [
+          "peer/receipt.go",
+          "peer/message.go",
+          "peer/protocol_chat.go",
+          "mailbox/client.go",
+          "mailbox/server.go",
+          "store/store.go",
+          "access/access.go"
+        ],
+        "invariant": "A delivery receipt must be signed by the authenticated recipient, bound to the original sender and sequence, and update only that recipient’s outgoing record.",
+        "method": "source",
+        "result": "Receipt verification checks kind/version, binds From to authenticated remote and To to local peer, validates timestamp/signature, then calls MarkDelivered(remote, seq). MarkDelivered searches only the message bucket keyed by remote and changes only a matching outgoing sequence. Offline receipts are sealed to mailbox recipient; receiveSealedReceipt repeats signature, destination, age and allowlist checks before handling. Replayed valid receipts are idempotent. Live receipt handler has no separate app allowlist check, but effect is limited to a signed receipt about the remote peer’s own outgoing message; no cross-peer authorization effect found. No target code/tests were run due missing sandbox controls.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [],
+    "unresolved": [],
+    "hardening_notes": []
+  },
+  {
+    "coverage_id": "relay%2Frelay.go%23DHT%20server::relay%2Frelay.go%23DHT%20protocol%20admission%20and%20caller%20authorization::relay::ATTACK-CLASSES.md%23Access%20control",
+    "canonical_refs": {
+      "surface": "relay/relay.go#DHT server",
+      "boundary": "relay/relay.go#DHT protocol admission and caller authorization",
+      "subsystem": "relay",
+      "attack_class": "ATTACK-CLASSES.md#Access control"
+    },
+    "surface": "relay/relay.go#DHT server",
+    "boundary": "relay/relay.go#DHT protocol admission and caller authorization",
+    "subsystem": "relay",
+    "attack_class": "ATTACK-CLASSES.md#Access control",
+    "starting_paths": [
+      "relay/relay.go",
+      "access/access.go",
+      "config/config.go",
+      "peer/dht.go",
+      "main.go"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#Access control",
+    "selected_companion_blocks": [
+      "PROTOCOLS-RPC-AND-MESSAGING.md#Core discipline",
+      "PROTOCOLS-RPC-AND-MESSAGING.md#RPC identity and authorization attack classes",
+      "PROTOCOLS-RPC-AND-MESSAGING.md#Universal moves",
+      "PROTOCOLS-RPC-AND-MESSAGING.md#Validation rules"
+    ],
+    "excluded_blocks": [],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 2,
+    "status": "covered",
+    "agent_id": "hunter_relay_dht",
+    "reviewed_paths": [
+      "README.md",
+      "access/access.go",
+      "config/config.go",
+      "go.mod",
+      "main.go",
+      "relay/relay.go"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter_relay_dht",
+        "reviewed_paths": [
+          "relay/relay.go",
+          "config/config.go",
+          "access/access.go",
+          "README.md",
+          "go.mod"
+        ],
+        "invariant": "Peers excluded from RELAY_ALLOWLIST should not gain DHT access if the private DHT is intended to share the relay membership boundary.",
+        "method": "source",
+        "result": "The relay host passes RelayACL only to the circuit-relay service, which checks reservations and relayed connections. The separate DHT server is registered on the same public host without an application allowlist or connection gater. Config describes the allowlist as limiting relay reservations and relayed connections, while README calls the DHT private. Source establishes no DHT app-level membership gate; policy intent and DHT visibility require owner confirmation. No runtime admission check was run because required sandbox controls are unavailable.",
+        "artifact": null
+      },
+      {
+        "agent_id": "verify_relay_dht_acl",
+        "reviewed_paths": [
+          "relay/relay.go",
+          "config/config.go",
+          "README.md",
+          "main.go"
+        ],
+        "invariant": "An authorization policy should restrict only DHT participation if the product actually defines DHT membership as private.",
+        "method": "source",
+        "result": "Phase 3 rejected the claimed allowlist bypass. RELAY_ALLOWLIST is documented as governing reservations, relayed connections, and mailbox use; the /baltigo prefix isolates the DHT namespace, while peer discovery under the shared rendezvous key is an explicit feature. No intended restricted DHT-membership boundary or unauthorized private-data result is established.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [],
+    "unresolved": [],
+    "hardening_notes": [
+      "Clarify that the /baltigo protocol prefix separates DHT namespaces but does not authenticate membership; enforce membership at host or protocol boundary if DHT access is meant to be allowlisted."
+    ],
+    "candidate_decisions": [
+      {
+        "fingerprint": "baltigo:relay:dht-allowlist-bypass",
+        "decision": "rejected",
+        "verifier": "verify_relay_dht_acl",
+        "summary": "Absence of an application-level DHT allowlist is not a boundary violation here: source documents the relay allowlist scope and the prefix as namespace isolation, and the reviewed discovery data is intentionally shared. No private-data exposure or unauthorized relay action is established."
+      }
+    ]
+  },
+  {
+    "coverage_id": "relay%2Frelay.go%23DHT%20server::relay%2Frelay.go%23DHT%20request%20resource%20admission%20and%20cleanup::relay::RESOURCE-EXHAUSTION-AND-AVAILABILITY.md%23Resource%20accumulation%20attack%20classes",
+    "canonical_refs": {
+      "surface": "relay/relay.go#DHT server",
+      "boundary": "relay/relay.go#DHT request resource admission and cleanup",
+      "subsystem": "relay",
+      "attack_class": "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Resource accumulation attack classes"
+    },
+    "surface": "relay/relay.go#DHT server",
+    "boundary": "relay/relay.go#DHT request resource admission and cleanup",
+    "subsystem": "relay",
+    "attack_class": "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Resource accumulation attack classes",
+    "starting_paths": [
+      "relay/relay.go",
+      "config/config.go",
+      "peer/dht.go",
+      "go.mod"
+    ],
+    "ordinary_attack_class_block": null,
+    "selected_companion_blocks": [
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Core discipline",
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Resource accumulation attack classes",
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Universal moves",
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Validation rules"
+    ],
+    "excluded_blocks": [],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 2,
+    "status": "candidate",
+    "agent_id": "hunter_relay_dht",
+    "reviewed_paths": [
+      "access/access.go",
+      "config/config.go",
+      "go.mod",
+      "relay/relay.go"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter_relay_dht",
+        "reviewed_paths": [
+          "relay/relay.go",
+          "config/config.go",
+          "access/access.go",
+          "go.mod"
+        ],
+        "invariant": "A remote DHT participant must not be able to grow the relay’s retained provider-record store without an aggregate quota.",
+        "method": "source",
+        "result": "The relay creates a DHT server without a custom datastore or provider limits. Review of the pinned dependency source found a default in-memory datastore; authenticated sender-owned provider records are stored for distinct keys, with expiry and periodic cleanup but no aggregate record/byte quota. A provider cache and pending-write buffer have fixed bounds, but those do not bound datastore entries. This is a source-grounded growth hypothesis, not an observed exhaustion result; no local fixture was run because sandbox controls are unavailable.",
+        "artifact": null
+      },
+      {
+        "agent_id": "verify_provider_store_growth",
+        "reviewed_paths": [
+          "relay/relay.go",
+          "go.mod"
+        ],
+        "invariant": "DHT provider storage should bound aggregate retained records or constrain the peers that can add them.",
+        "method": "source",
+        "result": "Phase 3 retained needs_validation. The relay uses the pinned DHT dependency without custom datastore/provider options; its reviewed defaults use an in-memory map, per-record 48-hour expiry and hourly cleanup, but no aggregate record cap. Meaningful resource pressure depends on listener reachability, sustained record admission, and process memory limits.",
+        "artifact": null
+      },
+      {
+        "agent_id": "critic_postwave8",
+        "reviewed_paths": [
+          "relay/relay.go",
+          "go.mod"
+        ],
+        "invariant": "Final record must accurately state the current source trace, unresolved decisive blocker, safe validation plan, and stable fingerprint.",
+        "method": "source",
+        "result": "Phase 5 independent final-record verification returned verified for baltigo:relay:dht-provider-store-growth; source claims, line references, blocker, plan, and needs_validation verdict were confirmed without running target code.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [
+      "baltigo:relay:dht-provider-store-growth"
+    ],
+    "unresolved": [
+      "The repository does not establish deployment reachability of the /baltigo DHT listener or the relay’s enforced memory limit, so shared-resource impact is unverified.",
+      "No isolated DHT fixture was run because required OS-enforced sandbox controls are unavailable."
+    ],
+    "hardening_notes": [
+      "Consider aggregate quotas or request limits for provider records, or restrict DHT participation to authenticated members; expiry cleanup is only a secondary bound."
+    ],
+    "candidate_decisions": [
+      {
+        "fingerprint": "baltigo:relay:dht-provider-store-growth",
+        "decision": "needs_validation",
+        "verifier": "verify_provider_store_growth",
+        "summary": "Phase 3 retained needs_validation. The relay uses the pinned DHT dependency without custom datastore/provider options; its reviewed defaults use an in-memory map, per-record 48-hour expiry and hourly cleanup, but no aggregate record cap. Meaningful resource pressure depends on listener reachability, sustained record admission, and process memory limits.",
+        "final_record_verification": {
+          "decision": "verified",
+          "verifier": "critic_postwave8"
+        }
+      }
+    ]
+  },
+  {
+    "coverage_id": "relay%2Frelay.go%23Run::relay%2Frelay.go%23empty%20allowlist%20startup%20policy::relay::ATTACK-CLASSES.md%23Access%20control",
+    "canonical_refs": {
+      "surface": "relay/relay.go#Run",
+      "boundary": "relay/relay.go#empty allowlist startup policy",
+      "subsystem": "relay",
+      "attack_class": "ATTACK-CLASSES.md#Access control"
+    },
+    "surface": "relay/relay.go#Run",
+    "boundary": "relay/relay.go#empty allowlist startup policy",
+    "subsystem": "relay",
+    "attack_class": "ATTACK-CLASSES.md#Access control",
+    "starting_paths": [
+      "relay/relay.go",
+      "access/access.go",
+      "config/config.go",
+      "main.go"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#Access control",
+    "selected_companion_blocks": [],
+    "excluded_blocks": [],
+    "prior_status": "none",
+    "attempts": [
+      {
+        "wave": 1,
+        "status": "covered",
+        "agent_id": "hunter_mailbox",
+        "reviewed_paths": [
+          "relay/relay.go",
+          "config/config.go",
+          "access/access.go",
+          "main.go"
+        ],
+        "local_checks": [
+          {
+            "agent_id": "hunter_mailbox",
+            "reviewed_paths": [
+              "relay/relay.go",
+              "config/config.go",
+              "access/access.go",
+              "main.go"
+            ],
+            "invariant": "Check the source-visible control for this assigned mailbox or relay boundary.",
+            "method": "source",
+            "result": "See the hunter source review recorded for this unit.",
+            "artifact": null
+          }
+        ],
+        "result_fingerprints": [],
+        "unresolved": [],
+        "reassignment_reason": "The distinct final-clean critic found this earlier covered unit was represented in the ledger only by a generic summary pointer, not a path-specific invariant/result. A fresh check is required before closing it."
+      }
+    ],
+    "wave": 7,
+    "status": "covered",
+    "agent_id": "hunter_relay_startup_recheck",
+    "reviewed_paths": [
+      "relay/relay.go",
+      "config/config.go",
+      "access/access.go",
+      "main.go",
+      "README.md",
+      "relay/relay_test.go",
+      "main_test.go"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter_relay_startup_recheck",
+        "reviewed_paths": [
+          "relay/relay.go",
+          "config/config.go",
+          "access/access.go",
+          "main.go",
+          "README.md",
+          "relay/relay_test.go",
+          "main_test.go"
+        ],
+        "invariant": "The CLI must not start an open relay unless the operator explicitly enables it.",
+        "method": "source",
+        "result": "LoadConfig sets RelayOpen only when RELAY_OPEN equals true ignoring case and rejects invalid relay allowlist IDs. The executable routes relay mode through relay.Run, which refuses an empty allowlist unless RelayOpen is true and prints a warning when open. Empty allowlist permits any peer, so the guard protects circuit-relay and mailbox access. Tests for CLI refusal and Run guard exist but were not run because sandbox controls are unavailable. Exported relay.Start does not enforce the guard, but repository production code calls it through Run; direct calls are tests. No CLI startup bypass was found.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [],
+    "unresolved": [],
+    "hardening_notes": [
+      "Consider enforcing the empty-allowlist policy inside exported relay.Start so programmatic callers cannot bypass the explicit-open check."
+    ]
+  },
+  {
+    "coverage_id": "store%2Fstore.go%23Store.Open%20and%20appendEntry::store%2Fstore.go%23seal%20and%20owner-associated%20data::store::DATA-ISOLATION-AND-LIFECYCLE.md%23Tenant%20and%20object-isolation%20attack%20classes::local-history-and-owner-binding",
+    "canonical_refs": {
+      "surface": "store/store.go#Store.Open and appendEntry",
+      "boundary": "store/store.go#seal and owner-associated data",
+      "subsystem": "store",
+      "attack_class": "DATA-ISOLATION-AND-LIFECYCLE.md#Tenant and object-isolation attack classes",
+      "lifecycle": "local-history-and-owner-binding"
+    },
+    "surface": "store/store.go#Store.Open and appendEntry",
+    "boundary": "store/store.go#seal and owner-associated data",
+    "subsystem": "store",
+    "attack_class": "DATA-ISOLATION-AND-LIFECYCLE.md#Tenant and object-isolation attack classes",
+    "starting_paths": [
+      "store/store.go",
+      "peer/protocol_chat.go",
+      "peer/group.go"
+    ],
+    "ordinary_attack_class_block": null,
+    "selected_companion_blocks": [
+      "DATA-ISOLATION-AND-LIFECYCLE.md#Core discipline",
+      "DATA-ISOLATION-AND-LIFECYCLE.md#Tenant and object-isolation attack classes",
+      "DATA-ISOLATION-AND-LIFECYCLE.md#Universal moves",
+      "DATA-ISOLATION-AND-LIFECYCLE.md#Validation rules"
+    ],
+    "excluded_blocks": [],
+    "prior_status": "none",
+    "attempts": [
+      {
+        "wave": 1,
+        "status": "covered",
+        "agent_id": "hunter_storage",
+        "reviewed_paths": [
+          "store/store.go",
+          "peer/protocol_chat.go",
+          "peer/group.go"
+        ],
+        "local_checks": [
+          {
+            "agent_id": "hunter_storage",
+            "reviewed_paths": [
+              "store/store.go",
+              "peer/protocol_chat.go",
+              "peer/group.go"
+            ],
+            "invariant": "Verify assigned build, DHT, persistence, or framing boundary from source.",
+            "method": "source",
+            "result": "See the hunter source review recorded for this unit.",
+            "artifact": null
+          }
+        ],
+        "result_fingerprints": [],
+        "unresolved": [],
+        "reassignment_reason": "The distinct final-clean critic found this earlier covered unit was represented in the ledger only by a generic summary pointer, not a path-specific invariant/result. A fresh check is required before closing it."
+      }
+    ],
+    "wave": 7,
+    "status": "covered",
+    "agent_id": "hunter_store_isolation_recheck",
+    "reviewed_paths": [
+      "store/store.go",
+      "store/store_test.go",
+      "config/config.go",
+      "main.go",
+      "peer/protocol_chat.go",
+      "peer/group.go"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter_store_isolation_recheck",
+        "reviewed_paths": [
+          "store/store.go",
+          "store/store_test.go",
+          "config/config.go",
+          "main.go",
+          "peer/protocol_chat.go",
+          "peer/group.go"
+        ],
+        "invariant": "Local contacts and message records must remain confidential to the identity key that owns the database, and ciphertext must not be movable between records.",
+        "method": "source",
+        "result": "Store.Open derives its AEAD key from the peer private key using HKDF. Contacts use peer ID as associated data; direct history uses peer ID and group history a prefixed truncated group-name hash. Reads use the same associated data, so moving ciphertext to another owner key fails authentication. Each seal uses a fresh random XChaCha20-Poly1305 nonce and propagates randomness/authentication errors. Tests verify no plaintext, database file mode 0600, and inability of a different identity to read contacts/history. Parent dir mode 0700. Peer IDs and replay metadata remain clear as documented; contents do not. Opening a database with a wrong identity can make reads fail and permit writes under the wrong key, but this is a local misconfiguration/self-impact case, not a remote isolation bypass. No cross-owner read/write found.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [],
+    "unresolved": [],
+    "lifecycle": "local history and per-owner record lifecycle",
+    "hardening_notes": [
+      "Consider validating the database identity key during Open before allowing writes, so a PEER_DB/PEER_ID mismatch fails early instead of producing unreadable records."
+    ]
+  },
+  {
+    "coverage_id": "wire%2Fwire.go%23ReadRaw::wire%2Fwire.go%23frame%20allocation%20and%20JSON%20decode::wire::PROTOCOLS-RPC-AND-MESSAGING.md%23Framing%2C%20schema%2C%20and%20interpretation%20attack%20classes",
+    "canonical_refs": {
+      "surface": "wire/wire.go#ReadRaw",
+      "boundary": "wire/wire.go#frame allocation and JSON decode",
+      "subsystem": "wire",
+      "attack_class": "PROTOCOLS-RPC-AND-MESSAGING.md#Framing, schema, and interpretation attack classes"
+    },
+    "surface": "wire/wire.go#ReadRaw",
+    "boundary": "wire/wire.go#frame allocation and JSON decode",
+    "subsystem": "wire",
+    "attack_class": "PROTOCOLS-RPC-AND-MESSAGING.md#Framing, schema, and interpretation attack classes",
+    "starting_paths": [
+      "wire/wire.go",
+      "mailbox/server.go",
+      "peer/protocol_chat.go",
+      "peer/file.go"
+    ],
+    "ordinary_attack_class_block": null,
+    "selected_companion_blocks": [
+      "PROTOCOLS-RPC-AND-MESSAGING.md#Core discipline",
+      "PROTOCOLS-RPC-AND-MESSAGING.md#Framing, schema, and interpretation attack classes",
+      "PROTOCOLS-RPC-AND-MESSAGING.md#Universal moves",
+      "PROTOCOLS-RPC-AND-MESSAGING.md#Validation rules"
+    ],
+    "excluded_blocks": [],
+    "prior_status": "none",
+    "attempts": [
+      {
+        "wave": 1,
+        "status": "covered",
+        "agent_id": "hunter_storage",
+        "reviewed_paths": [
+          "wire/wire.go",
+          "mailbox/server.go",
+          "peer/protocol_chat.go",
+          "peer/receipt.go",
+          "peer/file.go"
+        ],
+        "local_checks": [
+          {
+            "agent_id": "hunter_storage",
+            "reviewed_paths": [
+              "wire/wire.go",
+              "mailbox/server.go",
+              "peer/protocol_chat.go",
+              "peer/receipt.go",
+              "peer/file.go"
+            ],
+            "invariant": "Verify assigned build, DHT, persistence, or framing boundary from source.",
+            "method": "source",
+            "result": "See the hunter source review recorded for this unit.",
+            "artifact": null
+          }
+        ],
+        "result_fingerprints": [],
+        "unresolved": [],
+        "reassignment_reason": "The distinct final-clean critic found this earlier covered unit was represented in the ledger only by a generic summary pointer, not a path-specific invariant/result. A fresh check is required before closing it."
+      }
+    ],
+    "wave": 7,
+    "status": "covered",
+    "agent_id": "hunter_wire_recheck",
+    "reviewed_paths": [
+      "wire/wire.go",
+      "wire/wire_test.go",
+      "mailbox/server.go",
+      "peer/protocol_chat.go",
+      "peer/receipt.go",
+      "peer/file.go"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter_wire_recheck",
+        "reviewed_paths": [
+          "wire/wire.go",
+          "wire/wire_test.go",
+          "mailbox/server.go",
+          "peer/protocol_chat.go",
+          "peer/receipt.go",
+          "peer/file.go"
+        ],
+        "invariant": "Remote frame lengths must be validated before allocation, and decoding must not create identity or policy disagreement across consumers.",
+        "method": "source",
+        "result": "ReadRaw uses binary.ReadUvarint, rejects zero and lengths above the caller maximum before allocation, then uses io.ReadFull; overflowing or truncated prefixes return errors. Callers use positive fixed limits: mailbox requests 128 KiB with 30-second session deadline, chat 64 KiB and receipts 4 KiB with 10-second deadlines, file offers/replies 4 KiB with read deadlines. JSON decoding is bounded by frame cap; duplicate/unknown fields do not create a second in-repository parser or authorization interpretation, and identity is verified after decoding. Existing wire tests cover oversized, zero-length, truncated, and multiple frames; tests were not run because sandbox controls are unavailable. No source-grounded framing or interpretation defect found.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [],
+    "unresolved": [],
+    "hardening_notes": []
+  }
+]
