@@ -1,0 +1,30 @@
+name: Verify dependency refresh
+on:
+  push:
+    branches: [ci/fix-b6ddf7b]
+permissions:
+  contents: read
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Patch gRPC and verify
+        run: |
+          go get go.opentelemetry.io/otel/trace@v1.47.0 github.com/pion/dtls/v3@v3.1.14 github.com/libp2p/go-libp2p-kad-dht@latest
+          go mod tidy
+          echo BEGIN_PATCH
+          git diff --no-color -- go.mod go.sum
+          echo END_PATCH
+          go mod verify
+          go test -short ./...
+          go vet ./...
+          go build ./...
+          go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 ./...
